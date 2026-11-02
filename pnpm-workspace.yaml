@@ -26,4 +26,4 @@ auditConfig:
     # only used by the unit tests.
     - GHSA-3g3m-2fjr-6pw4
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: true
