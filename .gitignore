@@ -1,0 +1,27 @@
+# Dependencies and build output.
+node_modules/
+dist/
+dist-lab/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Credentials. Only the empty template is shared.
+.env
+.env.*
+!.env.example
+
+# Spotify response cache written by `pnpm sync`.
+.sync-cache/
+
+# Published data: `pnpm release` uploads it to the `data` GitHub Release,
+# the deploy downloads it, and `pnpm data:ensure` writes sample data.
+music/src/data/
+
+# Local tooling.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/settings.local.json

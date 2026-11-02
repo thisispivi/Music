@@ -1,0 +1,7 @@
+node_modules/
+dist/
+pnpm-lock.yaml
+.sync-cache/
+
+# Written by `pnpm sync` or downloaded from the data release.
+music/src/data/
