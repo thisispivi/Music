@@ -25,3 +25,5 @@ auditConfig:
     # glob 9–14.0.1, via @vue/test-utils > js-beautify: AbortSignal bypass;
     # only used by the unit tests.
     - GHSA-3g3m-2fjr-6pw4
+allowBuilds:
+  esbuild: set this to true or false
