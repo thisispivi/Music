@@ -6,6 +6,13 @@ All notable changes to music.pivi.dev. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `pnpm release` builds on your machine and force-pushes only the build to the `gh-pages` branch;
+  the `data` GitHub Release is gone and the workflow only verifies.
+- The domain moved from `site.config.ts` to `SITE_DOMAIN` in the gitignored `.env`, so the `CNAME`
+  is written by the build and every copy of the repository publishes to its own domain.
+
 ### Fixed
 
 - Tooltips are measured and kept inside the screen on phones (the glyph legend used to spill

@@ -48,7 +48,9 @@ async function textFiles(path: string): Promise<string[]> {
  */
 async function envLiterals(): Promise<string[]> {
   const text = await readFile(join(ROOT, ".env"), "utf8").catch(() => "");
-  return Object.values(parseEnv(text)).filter(
+  /* The domain is public by design: the build writes it to titles and the CNAME. */
+  const { SITE_DOMAIN: _domain, ...credentials } = parseEnv(text);
+  return Object.values(credentials).filter(
     (value): value is string => typeof value === "string" && value.length > 0,
   );
 }

@@ -1,8 +1,7 @@
 /*
  * Makes sure the app has data to build from. The published JSON is not in
- * git: `pnpm release` uploads it to the `data` GitHub Release and the deploy
- * downloads it. A fresh clone, or a CI run before the first release, gets
- * the invented sample issues instead.
+ * git: `pnpm sync` writes it on this machine. A fresh clone, or a CI run,
+ * gets the invented sample issues instead.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";

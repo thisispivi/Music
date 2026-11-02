@@ -52,36 +52,34 @@ notice saying so.
 
 ## 3. Commands
 
-| Command                                                  | What it does                                                                                   |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `pnpm auth`                                              | Authorization Code flow with PKCE on a local server; saves the refresh token to `.env`.        |
-| `pnpm sync`                                              | Downloads, adapts, sanitizes and writes the data. `pnpm sync -- --no-cache` skips the cache.   |
-| `pnpm release`                                           | From `main`: sync, check, build, security scan, upload the data to the `data` release, deploy. |
-| `pnpm dev`                                               | Web app dev server.                                                                            |
-| `pnpm build`                                             | Production build in `music/dist/`, with `404.html` for deep links on GitHub Pages.             |
-| `pnpm check`                                             | Type check, lint, format check and unit tests.                                                 |
-| `pnpm security:scan`                                     | Looks for tokens, secrets, user ids and forbidden keys in the data and the build.              |
-| `pnpm security:audit`                                    | `pnpm audit` of the dependencies.                                                              |
-| `pnpm fixtures`                                          | Writes the invented sample data, replacing what is there.                                      |
-| `pnpm data:ensure`                                       | Writes the sample data only when `music/src/data/` is missing a file.                          |
-| `pnpm version:patch` · `version:minor` · `version:major` | Bumps the app version.                                                                         |
+| Command                                                  | What it does                                                                                 |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `pnpm auth`                                              | Authorization Code flow with PKCE on a local server; saves the refresh token to `.env`.      |
+| `pnpm sync`                                              | Downloads, adapts, sanitizes and writes the data. `pnpm sync -- --no-cache` skips the cache. |
+| `pnpm release`                                           | From `main`: sync, check, build, security scan, force-push the build to `gh-pages`.          |
+| `pnpm dev`                                               | Web app dev server.                                                                          |
+| `pnpm build`                                             | Production build in `music/dist/`, with `404.html` for deep links on GitHub Pages.           |
+| `pnpm check`                                             | Type check, lint, format check and unit tests.                                               |
+| `pnpm security:scan`                                     | Looks for tokens, secrets, user ids and forbidden keys in the data and the build.            |
+| `pnpm security:audit`                                    | `pnpm audit` of the dependencies.                                                            |
+| `pnpm fixtures`                                          | Writes the invented sample data, replacing what is there.                                    |
+| `pnpm data:ensure`                                       | Writes the sample data only when `music/src/data/` is missing a file.                        |
+| `pnpm version:patch` · `version:minor` · `version:major` | Bumps the app version.                                                                       |
 
 The script is called `release` because `deploy` is a built-in pnpm command.
 
-### Publishing the data
+### Publishing the site
 
-The playlist data never enters git. `pnpm release` needs the [GitHub CLI](https://cli.github.com/)
-signed in on your machine (`gh auth login`, or a `GH_TOKEN` in the environment):
+The site is built on your machine, so your data and credentials stay out of `main`. `pnpm release`
+needs `SITE_DOMAIN` in `.env` and push access to `origin`:
 
 1. it syncs, then runs `pnpm check`, `pnpm build` and `pnpm security:scan`;
-2. if the data differs from what is published, it uploads the four JSON files as assets of the
-   GitHub Release tagged `data` (created on the first run);
-3. it starts the `Deploy` workflow, which downloads those assets into `music/src/data/`, checks
-   and scans them again, builds and publishes the site.
+2. it force-pushes only `music/dist` to the `gh-pages` branch, as a single commit with no history.
 
-A push to `main` deploys with the same published data. Before the first release the workflow
-builds with the sample issues. No GitHub secret is needed: the workflow reads the release with
-its own `GITHUB_TOKEN`.
+Once, set Settings → Pages → Source to the `gh-pages` branch. The built site contains the
+published data, so that branch holds it in built form. A push to `main` only runs the `CI`
+workflow, which verifies the code with the sample issues and publishes nothing. No GitHub secret
+is needed.
 
 ### Making it yours
 
@@ -91,14 +89,14 @@ the repository root:
 | Field         | Used for                                                                 |
 | ------------- | ------------------------------------------------------------------------ |
 | `series`      | Page titles, the playlist eyebrow and the sync's default name prefix     |
-| `domain`      | Document titles and the `CNAME` file written by the build                |
 | `description` | The search-engine and link-preview description                           |
 | `owner`       | The "Made by" footer link; `null` hides it                               |
 | `repository`  | Source code, changelog and commit links in the footer; `null` hides them |
 
-Interface texts are in `music/src/i18n/locales/` and do not mention the series by name. With
-GitHub Pages, also set the custom domain under Settings → Pages: the workflow deploys with
-`actions/deploy-pages`, which ignores the `CNAME` file.
+Interface texts are in `music/src/i18n/locales/` and do not mention the series by name. Your domain
+goes in `SITE_DOMAIN` in the gitignored `.env`: the build uses it for document titles and writes it
+to the `CNAME` file on `gh-pages`, so it is never committed to `main`. The app is served from the
+root of the domain, so it needs a custom domain rather than a `github.io/<repository>` path.
 
 ## 4. Choosing the Pivəəkly
 
@@ -200,8 +198,8 @@ The repository is public:
 - client ID, client secret and refresh token live only in the gitignored `.env`; no GitHub
   secrets are used;
 - the bundle holds no token and never calls Spotify;
-- the published data is not in git: it lives in the `data` release, which only `pnpm release`
-  writes after the security scan passes;
+- the published data is not in `main`: it reaches only the built site on `gh-pages`, which only
+  `pnpm release` writes after the security scan passes;
 - the sanitizer whitelists the domain fields, rejects forbidden keys and removes account and
   collaborator identifiers from playlist names and descriptions;
 - `pnpm security:scan` fails on anything that looks like a Spotify token, a Bearer header, a

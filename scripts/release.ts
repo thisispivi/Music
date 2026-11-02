@@ -1,63 +1,37 @@
 /*
- * `pnpm release`: sync the data, verify everything, then upload the
- * published JSON to the `data` GitHub Release and start the GitHub Pages
- * deploy. The data never enters git. Needs the GitHub CLI, signed in with
- * `gh auth login` (or a `GH_TOKEN`) on this machine.
+ * `pnpm release`: sync the data, verify everything, build the site on this
+ * machine and force-push only the build to the `gh-pages` branch, which
+ * GitHub Pages serves. The branch keeps no history, the data never enters
+ * `main` and the credentials never leave `.env`.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { site } from "../site.config.ts";
-
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const DATA_DIR = join(ROOT, "music/src/data");
-const DATA_FILES = [
-  "meta.json",
-  "playlists.json",
-  "artists.json",
-  "rotation.json",
-];
-const RELEASE_TAG = "data";
-const WORKFLOW = "deploy.yml";
+const DIST = join(ROOT, "music/dist");
+const PAGES_BRANCH = "gh-pages";
 
 /**
- * Runs a command in the repository, streaming its output.
- * @param command - Executable
+ * Runs a pnpm script in the repository, streaming its output.
  * @param args - Arguments
  * @returns Nothing; exits the process when the command fails
  */
-function run(command: string, args: string[]): void {
-  console.log(`\n$ ${command} ${args.join(" ")}`);
-  const result = spawnSync(command, args, {
+function pnpm(...args: string[]): void {
+  console.log(`\n$ pnpm ${args.join(" ")}`);
+  const result = spawnSync("pnpm", args, {
     cwd: ROOT,
     stdio: "inherit",
-    /* Only pnpm needs it (a .cmd on Windows): a shell splits unquoted arguments with spaces. */
-    shell: process.platform === "win32" && command === "pnpm",
+    shell: process.platform === "win32",
   });
   if (result.status !== 0) {
     console.error(
-      `\n✗ Release stopped: "${command} ${args.join(" ")}" failed. Nothing was published.`,
+      `\n✗ Release stopped: "pnpm ${args.join(" ")}" failed. Nothing was published.`,
     );
     process.exit(result.status ?? 1);
   }
-}
-
-/**
- * Runs a command quietly and reports whether it succeeded.
- * @param command - Executable
- * @param args - Arguments
- * @returns True when the command exited with 0
- */
-function succeeds(command: string, args: string[]): boolean {
-  return (
-    spawnSync(command, args, {
-      cwd: ROOT,
-      stdio: "ignore",
-    }).status === 0
-  );
 }
 
 /**
@@ -70,34 +44,39 @@ function git(...args: string[]): string {
 }
 
 /**
- * Compares the local data with the assets of the data release.
- * @returns True when every file is already published unchanged
+ * Force-pushes the build as a single commit, from a throwaway repository.
+ * @returns Nothing
  */
-function alreadyPublished(): boolean {
-  const dir = mkdtempSync(join(tmpdir(), "music-data-"));
+function publish(): void {
+  const remote = git("remote", "get-url", "origin");
+  const gitDir = mkdtempSync(join(tmpdir(), "music-pages-"));
+
+  /**
+   * Runs git against the throwaway repository, with the build as work tree.
+   * @param args - Git arguments
+   * @returns Nothing
+   */
+  const pages = (...args: string[]): void => {
+    git(
+      `--git-dir=${gitDir}`,
+      `--work-tree=${DIST}`,
+      "-c",
+      "core.autocrlf=false",
+      ...args,
+    );
+  };
   try {
-    const downloaded = succeeds("gh", [
-      "release",
-      "download",
-      RELEASE_TAG,
-      "--dir",
-      dir,
-      "--pattern",
-      "*.json",
-    ]);
-    if (!downloaded) return false;
-    return DATA_FILES.every((file) => {
-      try {
-        return (
-          readFileSync(join(dir, file), "utf8") ===
-          readFileSync(join(DATA_DIR, file), "utf8")
-        );
-      } catch {
-        return false;
-      }
-    });
+    pages("init", "--quiet", "--initial-branch", PAGES_BRANCH);
+    pages("add", "--all", "--force");
+    pages(
+      "commit",
+      "--quiet",
+      "--message",
+      `Publish ${new Date().toLocaleDateString("sv-SE")}`,
+    );
+    pages("push", "--quiet", "--force", remote, PAGES_BRANCH);
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    rmSync(gitDir, { recursive: true, force: true });
   }
 }
 
@@ -106,47 +85,23 @@ if (branch !== "main") {
   console.error(`✗ Releases start from main (you are on "${branch}").`);
   process.exit(1);
 }
-if (!succeeds("gh", ["auth", "status"])) {
+
+pnpm("sync");
+pnpm("check");
+pnpm("build");
+pnpm("security:scan");
+
+/* Publishing without a CNAME would drop the custom domain from Pages. */
+if (!existsSync(join(DIST, "CNAME"))) {
   console.error(
-    "✗ The GitHub CLI is not signed in. Run `gh auth login` (or set GH_TOKEN) and try again.",
+    "✗ SITE_DOMAIN is not set: add your domain to .env. Nothing was published.",
   );
   process.exit(1);
 }
 
-run("pnpm", ["sync"]);
-run("pnpm", ["check"]);
-run("pnpm", ["build"]);
-run("pnpm", ["security:scan"]);
-
-if (alreadyPublished()) {
-  console.log("\n✓ No changes in the data: nothing to publish.");
-  process.exit(0);
-}
-
-const today = new Date().toLocaleDateString("sv-SE");
-const notes = `Sanitized playlist data for ${site.domain}, synced ${today}. Written by \`pnpm release\`; the deploy downloads it.`;
-if (succeeds("gh", ["release", "view", RELEASE_TAG])) {
-  run("gh", ["release", "edit", RELEASE_TAG, "--notes", notes]);
-} else {
-  run("gh", [
-    "release",
-    "create",
-    RELEASE_TAG,
-    "--title",
-    "Published data",
-    "--notes",
-    notes,
-    "--latest=false",
-  ]);
-}
-run("gh", [
-  "release",
-  "upload",
-  RELEASE_TAG,
-  ...DATA_FILES.map((file) => join(DATA_DIR, file)),
-  "--clobber",
-]);
-run("gh", ["workflow", "run", WORKFLOW, "--ref", "main"]);
+/* Jekyll would otherwise hide the bundle's files that start with an underscore. */
+writeFileSync(join(DIST, ".nojekyll"), "");
+publish();
 console.log(
-  "\n✓ Data published: the GitHub Pages deploy is running (`gh run watch` follows it).",
+  `\n✓ Site pushed to ${PAGES_BRANCH}: GitHub Pages publishes it in a minute or two.`,
 );

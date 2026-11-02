@@ -6,10 +6,15 @@ import { fileURLToPath, URL } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
-import { type Plugin } from "vite";
+import { loadEnv, type Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 
 import { site } from "../site.config.ts";
+
+/* Only SITE_ variables are read from the root .env: the credentials stay out of the build. */
+const domain =
+  loadEnv("production", fileURLToPath(new URL("..", import.meta.url)), "SITE_")
+    .SITE_DOMAIN ?? "";
 
 /**
  * GitHub Pages has no rewrite rules: it serves 404.html for unknown paths,
@@ -33,8 +38,8 @@ function spaFallback(): Plugin {
 
 /**
  * Fills the site identity from `site.config.ts` into index.html
- * (`%SITE_TITLE%`, `%SITE_DESCRIPTION%`) and writes the CNAME file for the
- * custom domain.
+ * (`%SITE_TITLE%`, `%SITE_DESCRIPTION%`) and, when `SITE_DOMAIN` is set,
+ * writes the CNAME file for the custom domain.
  * @returns The plugin
  */
 function siteIdentity(): Plugin {
@@ -54,11 +59,14 @@ function siteIdentity(): Plugin {
     },
     transformIndexHtml(html) {
       return html
-        .replaceAll("%SITE_TITLE%", escape(`${site.series} · ${site.domain}`))
+        .replaceAll(
+          "%SITE_TITLE%",
+          escape(domain ? `${site.series} · ${domain}` : site.series),
+        )
         .replaceAll("%SITE_DESCRIPTION%", escape(site.description));
     },
     async writeBundle() {
-      await writeFile(join(outDir, "CNAME"), `${site.domain}\n`);
+      if (domain) await writeFile(join(outDir, "CNAME"), `${domain}\n`);
     },
   };
 }
@@ -83,12 +91,13 @@ function currentCommit(): string {
   }
 }
 
-/* Served from the custom domain in site.config.ts: the app lives at the root. */
+/* Served from the custom domain in SITE_DOMAIN: the app lives at the root. */
 export default defineConfig({
   base: "/",
   define: {
     __APP_VERSION__: JSON.stringify(version),
     __APP_COMMIT__: JSON.stringify(currentCommit()),
+    __SITE_DOMAIN__: JSON.stringify(domain),
   },
   plugins: [vue(), tailwindcss(), siteIdentity(), spaFallback()],
   build: {

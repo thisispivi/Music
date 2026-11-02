@@ -15,8 +15,8 @@ coverage/
 # Spotify response cache written by `pnpm sync`.
 .sync-cache/
 
-# Published data: `pnpm release` uploads it to the `data` GitHub Release,
-# the deploy downloads it, and `pnpm data:ensure` writes sample data.
+# Published data: written by `pnpm sync`, or `pnpm data:ensure` writes sample
+# data. `pnpm release` builds it into the site on the `gh-pages` branch.
 music/src/data/
 
 # Local tooling.

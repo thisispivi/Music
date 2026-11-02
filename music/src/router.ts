@@ -118,10 +118,11 @@ function updateTitle(): void {
   const param = route.params.id ?? route.params.year;
   const id = typeof param === "string" ? param : "";
   const title = route.meta.title?.(id);
-  if (!title) document.title = `${site.series} · ${site.domain}`;
+  const suffix = __SITE_DOMAIN__ ? ` · ${__SITE_DOMAIN__}` : "";
+  if (!title) document.title = `${site.series}${suffix}`;
   else
     document.title = title.includes(site.series)
-      ? `${title} · ${site.domain}`
+      ? `${title}${suffix}`
       : `${title} · ${site.series}`;
 }
 

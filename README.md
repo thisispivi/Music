@@ -11,8 +11,8 @@
 A static showcase of the **Pivəəkly** Spotify playlist series. Every issue with its cover,
 tracklist and the official Spotify player, plus statistics, a release timeline that shows the
 busy spells and the pauses, recurring artists and repeated tracks. The site never calls the
-Spotify API and holds no credentials: a local sync downloads the data, cleans it and uploads it
-as JSON to a GitHub Release, and GitHub Actions builds and publishes the site.
+Spotify API and holds no credentials: a local sync downloads the data and cleans it, then the site
+is built on your machine and pushed to GitHub Pages.
 
 ![Vue](https://img.shields.io/badge/vue.js-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![pnpm](https://img.shields.io/badge/pnpm-%23F69220.svg?style=for-the-badge&logo=pnpm&logoColor=white) ![Node.js](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/tailwind_css-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Pinia](https://img.shields.io/badge/pinia-FFD859.svg?style=for-the-badge&logo=pinia&logoColor=black) ![Vue i18n](https://img.shields.io/badge/vue_i18n-41B883.svg?style=for-the-badge&logo=vuedotjs&logoColor=white) ![Zod](https://img.shields.io/badge/zod-3E67B1.svg?style=for-the-badge&logo=zod&logoColor=white) ![Vitest](https://img.shields.io/badge/vitest-6E9F18.svg?style=for-the-badge&logo=vitest&logoColor=white) ![Spotify](https://img.shields.io/badge/spotify_web_api-1ED760.svg?style=for-the-badge&logo=spotify&logoColor=black) ![ESLint](https://img.shields.io/badge/eslint-4B3263.svg?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/prettier-F7B93E.svg?style=for-the-badge&logo=prettier&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/github_pages-222222.svg?style=for-the-badge&logo=github&logoColor=white)
 
@@ -35,7 +35,7 @@ complete setup and release workflow.
   language menu.
 - **Search**: a shared fuzzy matcher for every search box and dropdown.
 - **Build system**: Vite, TypeScript, pnpm workspaces, and Node.js 22.
-- **Hosting**: GitHub Pages through GitHub Actions, on the music.pivi.dev custom domain.
+- **Hosting**: GitHub Pages from the `gh-pages` branch, on a custom domain of your choice.
 - **Quality**: ESLint, Prettier, Vitest, Husky, lint-staged, commitlint and a security scan.
 
 ## What the site includes
@@ -74,9 +74,9 @@ keyboard navigation and reduced-motion support.
    playlist was skipped.
 3. The adapter maps Spotify's JSON onto the domain model; the sanitizer drops anything that
    identifies people.
-4. `pnpm release` verifies everything and uploads the JSON to the `data` GitHub Release; the
-   data never enters git.
-5. GitHub Actions downloads it, checks, builds and deploys the static site to GitHub Pages.
+4. `pnpm release` verifies everything and builds the static site on your machine.
+5. It force-pushes only the build to the `gh-pages` branch, which GitHub Pages serves; `main` never
+   holds the data or your domain.
 
 There is no server, database or API call at runtime. Credentials never leave your machine.
 
@@ -94,13 +94,14 @@ pnpm dev
 
 Open <http://localhost:5173>. The app starts with invented sample issues and says so on screen.
 
-To publish your own playlists, fill in `.env` from `.env.example`, sign in to the
-[GitHub CLI](https://cli.github.com/) with `gh auth login` and run:
+To publish your own playlists, fill in `.env` from `.env.example`, including `SITE_DOMAIN`, and run:
 
 ```bash
 pnpm auth      # once, and again when the token expires (every 6 months)
-pnpm release   # sync, verify, upload the data and deploy
+pnpm release   # sync, verify, build and push the site to gh-pages
 ```
+
+Then, once, set Settings → Pages → Source to the `gh-pages` branch.
 
 A **Spotify Premium** account is required: Spotify apps in Development Mode only work for
 Premium owners. The [guide](./docs/GUIDE.md#1-spotify-app) covers the app setup.
@@ -108,8 +109,8 @@ Premium owners. The [guide](./docs/GUIDE.md#1-spotify-app) covers the app setup.
 ## Make it yours
 
 The site is not tied to one series. Edit [`site.config.ts`](./site.config.ts) with your series
-name, domain, description, footer link and repository; the sync picks playlists whose name starts
-with the series name, and the build writes your domain to `CNAME`. See
+name, description, footer link and repository, and put your domain in `SITE_DOMAIN` in `.env`; the
+sync picks playlists whose name starts with the series name, and the build writes the `CNAME`. See
 [Making it yours](./docs/GUIDE.md#making-it-yours).
 
 ## Development checks

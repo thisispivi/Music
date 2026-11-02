@@ -11,3 +11,6 @@ declare const __APP_VERSION__: string;
 
 /** Commit SHA the bundle was built from, or an empty string. */
 declare const __APP_COMMIT__: string;
+
+/** Custom domain from `SITE_DOMAIN` in `.env`, or an empty string. */
+declare const __SITE_DOMAIN__: string;

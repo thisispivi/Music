@@ -3,5 +3,5 @@ dist/
 pnpm-lock.yaml
 .sync-cache/
 
-# Written by `pnpm sync` or downloaded from the data release.
+# Written by `pnpm sync` or `pnpm data:ensure`.
 music/src/data/
