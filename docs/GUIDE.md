@@ -1,11 +1,11 @@
-# Pivəəkly guide
+# Guide
 
-Everything needed to run, sync and publish music.pivi.dev.
+Everything needed to run, sync and publish your own site.
 
 1. [Spotify app](#1-spotify-app)
 2. [First run](#2-first-run)
 3. [Commands](#3-commands)
-4. [Choosing the Pivəəkly](#4-choosing-the-pivəəkly)
+4. [Choosing the playlists](#4-choosing-the-playlists)
 5. [When the token expires](#5-when-the-token-expires)
 6. [Architecture](#6-architecture)
 7. [Versioning](#7-versioning)
@@ -83,40 +83,43 @@ is needed.
 
 ### Making it yours
 
-Everything that names this particular series lives in [`site.config.ts`](../site.config.ts) at
-the repository root:
+The repository names no particular series. Everything that identifies yours goes in `SITE_*`
+variables in the gitignored `.env`, so there is nothing to edit or commit:
 
-| Field         | Used for                                                                 |
-| ------------- | ------------------------------------------------------------------------ |
-| `series`      | Page titles, the playlist eyebrow and the sync's default name prefix     |
-| `description` | The search-engine and link-preview description                           |
-| `owner`       | The "Made by" footer link; `null` hides it                               |
-| `repository`  | Source code, changelog and commit links in the footer; `null` hides them |
+| Variable                            | Used for                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| `SITE_SERIES`                       | Page titles, the playlist eyebrow and the sync's default name prefix     |
+| `SITE_DOMAIN`                       | Document titles and the `CNAME` file; `pnpm release` needs it            |
+| `SITE_DESCRIPTION`                  | The search-engine and link-preview description                           |
+| `SITE_OWNER_NAME`, `SITE_OWNER_URL` | The "Made by" footer link; hidden unless both are set                    |
+| `SITE_REPOSITORY`                   | Source code, changelog and commit links in the footer; hidden when unset |
 
-Interface texts are in `music/src/i18n/locales/` and do not mention the series by name. Your domain
-goes in `SITE_DOMAIN` in the gitignored `.env`: the build uses it for document titles and writes it
-to the `CNAME` file on `gh-pages`, so it is never committed to `main`. The app is served from the
-root of the domain, so it needs a custom domain rather than a `github.io/<repository>` path.
+Without them the site uses the neutral defaults in [`site.config.ts`](../site.config.ts). They are
+public by design, because the site shows them; only the `SITE_*` variables reach the build, never
+the Spotify credentials.
 
-## 4. Choosing the Pivəəkly
+Interface texts are in `music/src/i18n/locales/` and do not mention the series by name. The app is
+served from the root of the domain, so it needs a custom domain rather than a
+`github.io/<repository>` path.
+
+## 4. Choosing the playlists
 
 The rules live in [`sync/playlists.config.ts`](../sync/playlists.config.ts):
 
 - the starting point is `GET /me/playlists`;
 - **only playlists you own** are considered;
-- the name must start with `prefix`, by default the `series` of
-  [`site.config.ts`](../site.config.ts) (`"Pivəəkly"`, with two **ə**, U+0259). Names are compared
-  NFC-normalized and case-insensitive, so `PIVƏƏKLY` and a decomposed ə match too;
+- the name must start with `prefix`, by default `SITE_SERIES`. Names are compared NFC-normalized
+  and case-insensitive, so capitals and decomposed characters (such as a decomposed `é`) match too;
 - `exclude`: ids never to publish, whatever their name;
 - `include`: ids to publish even when the name does not match (still only if you own them);
 - `tags`: optional moods per id, used by the site's filters.
 
-The issue number comes from the name (`Pivəəkly 12`, `Pivəəkly #12`, `Pivəəkly Nº 12`…); a
+The issue number comes from the name (`Mixtape 12`, `Mixtape #12`, `Mixtape Nº 12`…); a
 playlist without one is published last as a special issue. Each sync prints:
 
 - the included playlists and why;
-- the skipped ones and why, flagging names that look like the series but do not match (often an
-  "e" typed instead of the "ə");
+- the skipped ones and why, flagging names that look like the series but do not match (often a
+  plain letter typed instead of a special one);
 - missing and duplicated numbers, and playlists without a number;
 - ids in `include` or `exclude` that match none of your playlists.
 

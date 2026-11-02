@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "auth": "tsx src/cli-auth.ts",
-    "fixtures": "tsx src/fixtures.ts",
-    "sync": "tsx src/cli-sync.ts",
+    "auth": "tsx --env-file-if-exists=../.env src/cli-auth.ts",
+    "fixtures": "tsx --env-file-if-exists=../.env src/fixtures.ts",
+    "sync": "tsx --env-file-if-exists=../.env src/cli-sync.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

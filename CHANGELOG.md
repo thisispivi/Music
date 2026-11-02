@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to music.pivi.dev. The format follows
+All notable changes to this project. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). Data syncs are not listed.
 
@@ -10,8 +10,9 @@ All notable changes to music.pivi.dev. The format follows
 
 - `pnpm release` builds on your machine and force-pushes only the build to the `gh-pages` branch;
   the `data` GitHub Release is gone and the workflow only verifies.
-- The domain moved from `site.config.ts` to `SITE_DOMAIN` in the gitignored `.env`, so the `CNAME`
-  is written by the build and every copy of the repository publishes to its own domain.
+- The repository is generic: the series name, domain, description, owner and repository moved from
+  `site.config.ts` to `SITE_*` variables in the gitignored `.env`, with neutral defaults, so every
+  copy publishes its own site and the build writes the `CNAME`.
 
 ### Fixed
 
@@ -143,7 +144,7 @@ All notable changes to music.pivi.dev. The format follows
 - Per-year heatmap that fits the screen, rounded animated bar charts, a colourful release
   timeline and themed tooltips.
 - Reworked artist page: album shelf and a timeline of appearances.
-- App version and commit in the footer, links to linktree.pivi.dev and to the source code.
+- App version and commit in the footer, links to the owner's page and to the source code.
 - Montserrat, the cover typeface, for headings.
 
 ### Changed

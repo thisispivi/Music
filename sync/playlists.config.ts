@@ -5,11 +5,11 @@ import { defineConfig } from "./src/config.ts";
  * Publication rules: which of your playlists the site publishes.
  *
  * Only playlists you own whose name starts with `prefix` are published
- * (compared NFC-normalized and case-insensitive; note the two "ə", U+0259).
- * Every sync prints which playlists were included or skipped, and why.
+ * (compared NFC-normalized and case-insensitive). Every sync prints which
+ * playlists were included or skipped, and why.
  */
 export default defineConfig({
-  /* The series name from site.config.ts; any other prefix works too. */
+  /* The series name from SITE_SERIES in .env; any other prefix works too. */
   prefix: site.series,
 
   /* Playlist ids to publish even though their name does not match. */

@@ -50,8 +50,8 @@ export interface Selection {
 }
 
 /**
- * Folds a name to plain ASCII-ish letters, so "Piveekly" or "Pivəekly"
- * resemble "Pivəəkly" and can be flagged as probable typos.
+ * Folds a name to plain ASCII-ish letters, so "Weekly" or "Wəekly"
+ * resemble "Wəəkly" and can be flagged as probable typos.
  * @param value - A name
  * @returns The folded name
  */

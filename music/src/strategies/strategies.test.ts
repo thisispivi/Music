@@ -15,7 +15,7 @@ import { byArtist, byYear, trackTextFilter } from "./tracks.ts";
 
 const p1 = playlist({
   number: 1,
-  name: "Pivəəkly 1",
+  name: "Wəəkly 1",
   durationMs: 50,
   tags: ["chill"],
   palette: ["#0000ff"],
@@ -31,7 +31,7 @@ const p1 = playlist({
 });
 const p2 = playlist({
   number: 2,
-  name: "Pivəəkly 2",
+  name: "Wəəkly 2",
   tags: ["night"],
   palette: ["#ff0000"],
   tracks: [
@@ -45,7 +45,7 @@ const p2 = playlist({
 });
 const p10 = playlist({
   number: 10,
-  name: "Pivəəkly 10",
+  name: "Wəəkly 10",
   palette: ["#808080"],
   tracks: [
     track({
@@ -56,7 +56,7 @@ const p10 = playlist({
     }),
   ],
 });
-const loose = playlist({ number: null, name: "Pivəəkly Rarities" });
+const loose = playlist({ number: null, name: "Wəəkly Rarities" });
 const all = [p2, loose, p10, p1];
 
 describe("playlist sorting", () => {
@@ -120,7 +120,7 @@ describe("playlist filters", () => {
   });
 
   it("match the schwa in names", () => {
-    expect(filterWith(all, [textFilter("pivəəkly 10")])).toEqual([p10]);
+    expect(filterWith(all, [textFilter("wəəkly 10")])).toEqual([p10]);
   });
 
   it("decade filter excludes the next decade", () => {
@@ -167,16 +167,13 @@ describe("core helpers", () => {
 
 describe("name sort", () => {
   it("ignores the # in issue names", () => {
-    const names = [
-      "Pivəəkly #5",
-      "Pivəəkly 1",
-      "Pivəəkly 10",
-      "Pivəəkly #2",
-    ].map((name, index) => playlist({ number: index + 1, name }));
+    const names = ["Wəəkly #5", "Wəəkly 1", "Wəəkly 10", "Wəəkly #2"].map(
+      (name, index) => playlist({ number: index + 1, name }),
+    );
     expect(
       sortWith(names, ...playlistSortChain("name", "asc")).map(
         (entry) => entry.name,
       ),
-    ).toEqual(["Pivəəkly 1", "Pivəəkly #2", "Pivəəkly #5", "Pivəəkly 10"]);
+    ).toEqual(["Wəəkly 1", "Wəəkly #2", "Wəəkly #5", "Wəəkly 10"]);
   });
 });

@@ -48,11 +48,13 @@ async function textFiles(path: string): Promise<string[]> {
  */
 async function envLiterals(): Promise<string[]> {
   const text = await readFile(join(ROOT, ".env"), "utf8").catch(() => "");
-  /* The domain is public by design: the build writes it to titles and the CNAME. */
-  const { SITE_DOMAIN: _domain, ...credentials } = parseEnv(text);
-  return Object.values(credentials).filter(
-    (value): value is string => typeof value === "string" && value.length > 0,
-  );
+  /* The SITE_ variables are public by design: the site shows them. */
+  return Object.entries(parseEnv(text))
+    .filter(([key]) => !key.startsWith("SITE_"))
+    .map(([, value]) => value)
+    .filter(
+      (value): value is string => typeof value === "string" && value.length > 0,
+    );
 }
 
 const targets =

@@ -11,6 +11,7 @@ import type {
   Rotation,
   Track,
 } from "../domain.ts";
+import { SERIES_PREFIX } from "../series.ts";
 
 /**
  * A seeded pseudo-random source.
@@ -289,7 +290,7 @@ function albumCoverDataUri(
 
 /**
  * The complete fixture catalogue.
- * @property playlists - Pivəəkly issues with their tracks
+ * @property playlists - Series issues with their tracks
  * @property artists - Profiles for the most frequent artists
  * @property rotation - Sample "in rotation" data
  */
@@ -418,10 +419,10 @@ export function createFixtureCatalog(seed = 20240114): FixtureCatalog {
         ];
     const name =
       number === null
-        ? "Pivəəkly — Rarities"
+        ? `${SERIES_PREFIX} — Rarities`
         : number % 5 === 0
-          ? `Pivəəkly #${number}`
-          : `Pivəəkly ${number}`;
+          ? `${SERIES_PREFIX} #${number}`
+          : `${SERIES_PREFIX} ${number}`;
     const start = SERIES_START + day * DAY_MS;
 
     const count = random.int(18, 34);

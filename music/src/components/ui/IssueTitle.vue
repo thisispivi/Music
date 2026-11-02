@@ -2,7 +2,7 @@
 /**
  * IssueTitle component
  * A playlist name with its trailing number, if any, in the aurora gradient,
- * e.g. "Pivəəkly" + gradient "24".
+ * e.g. "Mixtape" + gradient "24".
  */
 import { computed } from "vue";
 

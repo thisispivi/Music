@@ -10,7 +10,7 @@ import {
 
 describe("fold", () => {
   it("lower-cases, strips accents and punctuation, reads ə as e", () => {
-    expect(fold("Pivəəkly #12 — Città")).toBe("piveekly 12 citta");
+    expect(fold("Wəəkly #12 — Città")).toBe("weekly 12 citta");
   });
 });
 
@@ -45,8 +45,8 @@ describe("fuzzyScore", () => {
   });
 
   it("matches the series name without typing the schwa", () => {
-    expect(fuzzyMatches("piveekly 12", "Pivəəkly 12")).toBe(true);
-    expect(fuzzyMatches("pivekly", "Pivəəkly 12")).toBe(true);
+    expect(fuzzyMatches("weekly 12", "Wəəkly 12")).toBe(true);
+    expect(fuzzyMatches("wekly", "Wəəkly 12")).toBe(true);
   });
 
   it("requires every query word to match somewhere", () => {

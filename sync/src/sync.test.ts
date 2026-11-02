@@ -28,15 +28,15 @@ describe("runSync", () => {
     const fetchImpl = fakeApi({
       "/me": {
         id: "me-user",
-        display_name: "Pivi Owner",
+        display_name: "Ada Owner",
         email: "me@example.com",
       },
       "/me/playlists": {
         items: [
-          playlistDto("p1", "Pivəəkly 1"),
-          playlistDto("p2", "Pivəəkly 2"),
+          playlistDto("p1", "Mixtape 1"),
+          playlistDto("p2", "Mixtape 2"),
           playlistDto("p3", "Private diary"),
-          playlistDto("p4", "Pivəəkly 3", "other-user"),
+          playlistDto("p4", "Mixtape 3", "other-user"),
         ],
         next: null,
       },
@@ -95,7 +95,7 @@ describe("runSync", () => {
     const json = JSON.stringify(data);
     for (const secret of [
       "me-user",
-      "Pivi Owner",
+      "Ada Owner",
       "me@example.com",
       "collab-user",
       "other-user",

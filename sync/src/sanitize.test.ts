@@ -49,10 +49,10 @@ describe("sanitize", () => {
     if (!first) throw new Error("fixture missing");
     data.playlists[0] = {
       ...first,
-      description: "Curata da PiviUser con collab-42, buon ascolto",
+      description: "Curata da SomeUser con collab-42, buon ascolto",
     };
     const { data: clean, warnings } = sanitize(data, [
-      "piviuser",
+      "someuser",
       "collab-42",
       "x",
     ]);

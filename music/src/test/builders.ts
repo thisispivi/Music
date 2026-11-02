@@ -43,7 +43,7 @@ export function playlist(overrides: Partial<Playlist> = {}): Playlist {
   const added = tracks.map((entry) => entry.addedAt).sort();
   return {
     id: `pl-${overrides.number ?? "x"}`,
-    name: `Pivəəkly ${overrides.number ?? ""}`.trim(),
+    name: `Wəəkly ${overrides.number ?? ""}`.trim(),
     number: null,
     description: "",
     coverUrl: null,

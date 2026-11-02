@@ -5,7 +5,7 @@ import { selectPlaylists } from "./selection.ts";
 import { playlistDto } from "./test/dto.ts";
 
 const rules = {
-  prefix: "Pivəəkly",
+  prefix: "Wəəkly",
   include: [] as string[],
   exclude: [] as string[],
 };
@@ -14,9 +14,9 @@ describe("selectPlaylists", () => {
   it("selects owned playlists whose name starts with the prefix, with the schwa", () => {
     const { selected, skipped } = selectPlaylists(
       [
-        playlistDto("a", "Pivəəkly 2"),
-        playlistDto("b", "PIVƏƏKLY #1"),
-        playlistDto("c", "Piveekly 3"),
+        playlistDto("a", "Wəəkly 2"),
+        playlistDto("b", "WƏƏKLY #1"),
+        playlistDto("c", "Weekly 3"),
         playlistDto("d", "Road trip"),
       ],
       "me-user",
@@ -37,7 +37,7 @@ describe("selectPlaylists", () => {
   });
 
   it("matches NFD-decomposed names after NFC normalization", () => {
-    const decomposed = "Pivəəkly 4".normalize("NFD");
+    const decomposed = "Wəəkly 4".normalize("NFD");
     expect(
       selectPlaylists([playlistDto("a", decomposed)], "me-user", rules)
         .selected,
@@ -47,7 +47,7 @@ describe("selectPlaylists", () => {
   it("never selects playlists owned by someone else, even when included", () => {
     const { selected, skipped } = selectPlaylists(
       [
-        playlistDto("a", "Pivəəkly 1", "someone"),
+        playlistDto("a", "Wəəkly 1", "someone"),
         playlistDto("b", "Mix", "someone"),
       ],
       "me-user",
@@ -62,7 +62,7 @@ describe("selectPlaylists", () => {
 
   it("lets exclude win and include add owned playlists", () => {
     const { selected, skipped } = selectPlaylists(
-      [playlistDto("a", "Pivəəkly 1"), playlistDto("b", "Rarities")],
+      [playlistDto("a", "Wəəkly 1"), playlistDto("b", "Rarities")],
       "me-user",
       { ...rules, include: ["b"], exclude: ["a"] },
     );
@@ -74,7 +74,7 @@ describe("selectPlaylists", () => {
 
   it("puts unnumbered issues last and reports unknown ids", () => {
     const result = selectPlaylists(
-      [playlistDto("x", "Pivəəkly extra"), playlistDto("y", "Pivəəkly 9")],
+      [playlistDto("x", "Wəəkly extra"), playlistDto("y", "Wəəkly 9")],
       "me-user",
       { ...rules, exclude: ["ghost"] },
     );
@@ -90,22 +90,22 @@ describe("formatSelectionReport", () => {
   it("explains inclusions, exclusions, gaps and unnumbered issues", () => {
     const selection = selectPlaylists(
       [
-        playlistDto("a", "Pivəəkly 1"),
-        playlistDto("b", "Pivəəkly 4"),
-        playlistDto("c", "Pivəəkly Rarities"),
-        playlistDto("d", "Piveekly 5"),
+        playlistDto("a", "Wəəkly 1"),
+        playlistDto("b", "Wəəkly 4"),
+        playlistDto("c", "Wəəkly Rarities"),
+        playlistDto("d", "Weekly 5"),
         playlistDto("e", "Gym"),
-        playlistDto("f", "Pivəəkly 4 bis"),
+        playlistDto("f", "Wəəkly 4 bis"),
       ],
       "me-user",
       { ...rules, exclude: ["f"] },
     );
-    const text = formatSelectionReport(selection, "Pivəəkly").join("\n");
+    const text = formatSelectionReport(selection, "Wəəkly").join("\n");
     expect(text).toContain("Included (3)");
-    expect(text).toContain("Pivəəkly Rarities");
+    expect(text).toContain("Wəəkly Rarities");
     expect(text).toContain("has no number");
     expect(text).toContain("Numbers missing from the series: 2, 3");
-    expect(text).toContain("Piveekly 5");
+    expect(text).toContain("Weekly 5");
     expect(text).toContain("U+0259");
     expect(text).toContain("excluded in playlists.config.ts");
     expect(text).toContain("1 more playlists");
@@ -114,11 +114,11 @@ describe("formatSelectionReport", () => {
 
   it("flags duplicate numbers", () => {
     const selection = selectPlaylists(
-      [playlistDto("a", "Pivəəkly 2"), playlistDto("b", "Pivəəkly #2")],
+      [playlistDto("a", "Wəəkly 2"), playlistDto("b", "Wəəkly #2")],
       "me-user",
       rules,
     );
-    expect(formatSelectionReport(selection, "Pivəəkly").join("\n")).toContain(
+    expect(formatSelectionReport(selection, "Wəəkly").join("\n")).toContain(
       "No. 2 appears in more than one playlist",
     );
   });

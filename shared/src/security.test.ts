@@ -19,8 +19,8 @@ describe("findSecrets", () => {
   });
 
   it("flags user identifiers and forbidden keys", () => {
-    expect(rules('"uri":"spotify:user:pivi"')).toContain("Spotify user URI");
-    expect(rules("https://open.spotify.com/user/pivi")).toContain(
+    expect(rules('"uri":"spotify:user:someone"')).toContain("Spotify user URI");
+    expect(rules("https://open.spotify.com/user/someone")).toContain(
       "Spotify user link",
     );
     expect(rules('{"added_by": {}}')).toContain("Forbidden JSON key");

@@ -1,6 +1,6 @@
 import { site } from "../../site.config.ts";
 
-/** The series every published playlist belongs to, from site.config.ts. */
+/** The series every published playlist belongs to, from SITE_SERIES in .env. */
 export const SERIES_PREFIX = site.series;
 
 /**
@@ -40,7 +40,7 @@ const ISSUE_NUMBER = /^[\s\-–—:.]*(?:#|n[º°o]?\.?)?\s*(\d+)/u;
 
 /**
  * Extracts the issue number from a series playlist name.
- * @param name - The playlist name, e.g. "Pivəəkly #12"
+ * @param name - The playlist name, e.g. "Mixtape #12"
  * @param prefix - The series prefix the name starts with
  * @returns The issue number, or null when the name has none
  */

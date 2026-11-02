@@ -95,7 +95,7 @@ describe("adaptPlaylistItem", () => {
 describe("adaptPlaylist", () => {
   it("derives totals and dates from the kept tracks", () => {
     const playlist = adaptPlaylist(
-      playlistDto("p1", "Pivəəkly 3"),
+      playlistDto("p1", "Wəəkly 3"),
       [
         itemDto(
           trackDto("b", { duration_ms: 100_000 }),
@@ -124,7 +124,7 @@ describe("adaptPlaylist", () => {
 
   it("handles an empty playlist", () => {
     const playlist = adaptPlaylist(
-      { ...playlistDto("p", "Pivəəkly 1"), images: null },
+      { ...playlistDto("p", "Wəəkly 1"), images: null },
       [],
       { number: 1, tags: [], palette: [] },
     );
