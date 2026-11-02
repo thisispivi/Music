@@ -34,7 +34,8 @@ function run(command: string, args: string[]): void {
   const result = spawnSync(command, args, {
     cwd: ROOT,
     stdio: "inherit",
-    shell: process.platform === "win32",
+    /* Only pnpm needs it (a .cmd on Windows): a shell splits unquoted arguments with spaces. */
+    shell: process.platform === "win32" && command === "pnpm",
   });
   if (result.status !== 0) {
     console.error(
@@ -55,7 +56,6 @@ function succeeds(command: string, args: string[]): boolean {
     spawnSync(command, args, {
       cwd: ROOT,
       stdio: "ignore",
-      shell: process.platform === "win32",
     }).status === 0
   );
 }
