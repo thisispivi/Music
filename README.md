@@ -6,19 +6,19 @@
   </picture>
 </div>
 
-# Music
+# [Music](https://github.com/thisispivi/Music)
 
-Publish your own Spotify playlist series as a static site. Every issue with its cover,
-tracklist and the official Spotify player, plus statistics, a release timeline that shows the
-busy spells and the pauses, recurring artists and repeated tracks. The site never calls the
-Spotify API and holds no credentials: a local sync downloads the data and cleans it, then the site
-is built on your machine and pushed to GitHub Pages.
+A static site for your own Spotify playlist series, built with Vue 3, TypeScript and Vite. It shows
+every issue with its cover, tracklist and the official Spotify player, plus statistics, a release
+timeline of the busy spells and the pauses, recurring artists and repeated tracks. The site never
+calls the Spotify API and holds no credentials: a local sync downloads the data and cleans it, then
+the site is built on your machine and pushed to GitHub Pages.
 
 ![Vue](https://img.shields.io/badge/vue.js-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![pnpm](https://img.shields.io/badge/pnpm-%23F69220.svg?style=for-the-badge&logo=pnpm&logoColor=white) ![Node.js](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/tailwind_css-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Pinia](https://img.shields.io/badge/pinia-FFD859.svg?style=for-the-badge&logo=pinia&logoColor=black) ![Vue i18n](https://img.shields.io/badge/vue_i18n-41B883.svg?style=for-the-badge&logo=vuedotjs&logoColor=white) ![Zod](https://img.shields.io/badge/zod-3E67B1.svg?style=for-the-badge&logo=zod&logoColor=white) ![Vitest](https://img.shields.io/badge/vitest-6E9F18.svg?style=for-the-badge&logo=vitest&logoColor=white) ![Spotify](https://img.shields.io/badge/spotify_web_api-1ED760.svg?style=for-the-badge&logo=spotify&logoColor=black) ![ESLint](https://img.shields.io/badge/eslint-4B3263.svg?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/prettier-F7B93E.svg?style=for-the-badge&logo=prettier&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/github_pages-222222.svg?style=for-the-badge&logo=github&logoColor=white)
 
-The repository holds no series of its own: your name, domain and playlists stay on your machine
-and reach only the site you publish. A fresh clone ships with invented sample issues, so the app
-runs without a Spotify login. Read the [guide](./docs/GUIDE.md) for the complete setup and release
+The repository holds no series of its own. Your name, domain and playlists stay on your machine and
+appear only in the site you publish. A fresh clone ships with invented sample issues, so the app
+runs without a Spotify login. The [guide](./docs/GUIDE.md) covers the complete setup and release
 workflow.
 
 ## Tech Stack
@@ -32,16 +32,16 @@ workflow.
 - **Data**: Portable JSON documents for playlists, artist pictures, rotation and sync metadata.
 - **Styling**: Tailwind CSS v4 with native CSS tokens, the "Aurora" glass design, light and dark
   themes, Montserrat and Inter.
-- **Internationalization**: vue-i18n with English and Italian interfaces and round-flag
+- **Internationalization**: vue-i18n with English and Italian interfaces and a round-flag
   language menu.
-- **Search**: a shared fuzzy matcher for every search box and dropdown.
+- **Search**: one shared fuzzy matcher for every search box and dropdown.
 - **Build system**: Vite, TypeScript, pnpm workspaces, and Node.js 22.
 - **Hosting**: GitHub Pages from the `gh-pages` branch, on a custom domain of your choice.
 - **Quality**: ESLint, Prettier, Vitest, Husky, lint-staged, commitlint and a security scan.
 
-## What the site includes
+## Features
 
-### A showcase of the series
+### The series
 
 - Search everything from any page (⌘K / Ctrl+K or "/"), and a dice button for a random playlist.
 - A cover wall with every cover, sorted by colour or by name.
@@ -49,13 +49,13 @@ workflow.
 - Sorting by number, name, track count, duration and cover colour.
 - Filters by artist and release decade (themed dropdowns with fuzzy search) and by mood tag.
 
-### A page per issue
+### Issue pages
 
 - Cover, release and update dates, totals and the official Spotify embed.
 - The tracklist with album covers, sortable by every column and fuzzy-filterable.
 - Links to the previous and next issue, with the cover glowing behind the whole page.
 
-### Statistics and the series over time
+### Statistics and history
 
 - Headline figures, top artists and albums by tracks or minutes, for the whole series or one
   issue.
@@ -65,7 +65,7 @@ workflow.
 - A year in review for every year: playlists, top artists and albums, discoveries and calendar.
 - A page per artist: album shelf and a timeline of every issue they appear in.
 
-Everything works on mobile and desktop, in light and dark themes, in English and Italian, with
+The site works on mobile and desktop, in light and dark themes and in English and Italian, with
 keyboard navigation and reduced-motion support.
 
 ## How it works
@@ -73,13 +73,14 @@ keyboard navigation and reduced-motion support.
 1. `pnpm auth` authorizes the Spotify app once and stores the refresh token in `.env`.
 2. `pnpm sync` reads your playlists, keeps the ones you own whose name starts with your series name
    and prints why each other playlist was skipped.
-3. The adapter maps Spotify's JSON onto the domain model; the sanitizer drops anything that
+3. The adapter maps Spotify's JSON onto the domain model, and the sanitizer drops anything that
    identifies people.
 4. `pnpm release` verifies everything and builds the static site on your machine.
-5. It force-pushes only the build to the `gh-pages` branch, which GitHub Pages serves; `main` never
+5. It force-pushes only the build to the `gh-pages` branch, which GitHub Pages serves. `main` never
    holds your data or your identity.
 
-There is no server, database or API call at runtime. Credentials never leave your machine.
+Nothing runs on a server at runtime: there is no database and no API call. Credentials stay on your
+machine.
 
 ## Getting Started
 
@@ -105,16 +106,15 @@ pnpm release   # sync, verify, build and push the site to gh-pages
 
 Then, once, set Settings → Pages → Source to the `gh-pages` branch.
 
-A **Spotify Premium** account is required: Spotify apps in Development Mode only work for
-Premium owners. The [guide](./docs/GUIDE.md#1-spotify-app) covers the app setup.
+You need a Spotify Premium account, because Spotify apps in Development Mode only work for Premium
+owners. The [guide](./docs/GUIDE.md#1-spotify-app) covers the app setup.
 
-## Make it yours
+### Your own series
 
-The site is not tied to one series. Set the `SITE_*` variables in your gitignored `.env` with your
-series name, domain, description, footer link and repository; nothing to edit, nothing to commit.
-The sync picks playlists whose name starts with the series name, and the build writes the `CNAME`.
-See
-[Making it yours](./docs/GUIDE.md#making-it-yours).
+The site is not tied to one series. Put your series name, domain, description, footer link and
+repository in the `SITE_*` variables of your gitignored `.env`; no file needs editing or
+committing. The sync picks playlists whose name starts with the series name, and the build writes
+the `CNAME`. See [Making it yours](./docs/GUIDE.md#making-it-yours).
 
 ## Development checks
 
@@ -129,37 +129,49 @@ pnpm security:audit
 
 `pnpm check` runs type checking, linting, formatting and the unit tests of every workspace
 package. Git hooks lint staged files before each commit and check commit messages against
-Conventional Commits; CI repeats the full suite before every deploy.
+Conventional Commits. CI repeats the full suite on every pull request and every push to `main`.
 
 ### Runtime validation
 
-Spotify's responses are untrusted. `sync/src/spotify/schemas.ts` validates them with zod at the
-point they enter the sync, so a changed API fails with the field named instead of publishing
-broken data. Before anything is written, `sync/src/sanitize.ts` parses the result through the
-domain schemas of `@music/shared`, which keep only declared fields.
+Spotify's responses are untrusted. `sync/src/spotify/schemas.ts` validates them with zod where they
+enter the sync, so a changed API fails with the field named instead of publishing broken data.
+Before anything is written, `sync/src/sanitize.ts` parses the result through the domain schemas of
+`@music/shared`, which keep only declared fields.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs on every push to `main` and on demand. It installs, audits,
-type checks, lints, tests, builds and scans the site, then publishes `music/dist/` with
-`actions/deploy-pages`. Before building it downloads the published data from the `data` release
-(falling back to the sample issues before the first release). There is no `gh-pages` branch, and
-no secrets are needed: the workflow's own token reads the release.
+`pnpm release` publishes the site from your machine. It refuses to run unless you are on `main`,
+`main` is clean and in sync with `origin/main`, and its version has already been released by the
+Release workflow. It then:
 
-Releases of the app are automatic and follow Semantic Versioning: see
-[Versioning](./docs/GUIDE.md#7-versioning) and the
-[GitHub releases](https://github.com/thisispivi/Music/releases).
+1. syncs from Spotify;
+2. runs `pnpm check`, `pnpm build` and `pnpm security:scan`;
+3. force-pushes only `music/dist` to the `gh-pages` branch, as a single commit with no history.
 
-## Your data stays private
+It needs `SITE_DOMAIN` in `.env` and push access to `origin`. A push to `main` only runs the `CI`
+workflow, which verifies the code with the sample issues and publishes nothing. No GitHub secret is
+needed. See [Publishing the site](./docs/GUIDE.md#publishing-the-site).
+
+### Data and credentials
 
 - `.env` holds the client ID, client secret and refresh token, and is gitignored.
 - `.sync-cache/` keeps raw Spotify responses locally to save API calls, and is gitignored.
-- `music/src/data/` holds only the sanitized, public data the site shows, and is gitignored too:
-  it is published as a release asset, never committed.
+- `music/src/data/` holds only the sanitized, public data the site shows. It is gitignored too and
+  is never committed: it reaches only the built site on `gh-pages`.
 
-The sanitizer removes `added_by`, owner and collaborator ids and your account name, and the
-security scan fails a release if a token, secret or user identifier ever slips into the data or
-the built site.
+The sanitizer removes `added_by`, owner and collaborator ids and your account name. The security
+scan fails a release if a token, secret or user identifier gets into the data or the built site.
+
+## Versioning and releases
+
+Releases are automatic and follow [Semantic Versioning](https://semver.org/).
+Every pull request that changes code bumps the version in `package.json`, as
+[AGENTS.md](./AGENTS.md#versioning-and-releases) describes. When CI passes on
+`main`, the Release workflow tags the new version and publishes the
+[GitHub release](https://github.com/thisispivi/Music/releases). `pnpm release` then publishes the
+site from a clean, released `main`. See [Versioning](./docs/GUIDE.md#7-versioning).
+Dependabot alerts and security updates are on, and the `fix-vulnerabilities` skill
+triages them.
 
 ## Documentation
 
@@ -185,16 +197,6 @@ the built site.
 ├── eslint/            Repository-local ESLint rules
 └── docs/              Guide
 ```
-
-## Versioning and releases
-
-Releases are automatic and follow [Semantic Versioning](https://semver.org/).
-Every pull request that changes code bumps the version in `package.json`, as
-[AGENTS.md](./AGENTS.md#versioning-and-releases) describes. When CI passes on
-`main`, the Release workflow tags the new version, publishes the
-[GitHub release](https://github.com/thisispivi/Music/releases), and `pnpm release` then publishes the site from a clean, released `main`.
-Dependabot alerts and security updates are on; the `fix-vulnerabilities` skill
-triages them.
 
 ## License
 

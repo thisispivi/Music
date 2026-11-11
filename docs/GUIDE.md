@@ -43,7 +43,7 @@ pnpm sync               # downloads the playlists and writes music/src/data/*.js
 pnpm dev                # http://localhost:5173
 ```
 
-`SPOTIFY_REDIRECT_URI` must match **exactly** a Redirect URI of the app: `pnpm auth` listens on
+`SPOTIFY_REDIRECT_URI` must match a Redirect URI of the app exactly: `pnpm auth` listens on
 that port and path, prints the authorization link and waits for Spotify to redirect back.
 
 `music/src/data/` is gitignored. When it is empty, `pnpm dev`, `pnpm build`, `pnpm check` and
@@ -107,7 +107,7 @@ served from the root of the domain, so it needs a custom domain rather than a
 The rules live in [`sync/playlists.config.ts`](../sync/playlists.config.ts):
 
 - the starting point is `GET /me/playlists`;
-- **only playlists you own** are considered;
+- only playlists you own are considered;
 - the name must start with `prefix`, by default `SITE_SERIES`. Names are compared NFC-normalized
   and case-insensitive, so capitals and decomposed characters (such as a decomposed `é`) match too;
 - `exclude`: ids never to publish, whatever their name;
@@ -128,7 +128,7 @@ say when a playlist was published. The site marks those dates as approximate.
 
 ## 5. When the token expires
 
-The refresh token expires **6 months after authorization**, or when access to the app is
+The refresh token expires 6 months after authorization, or when access to the app is
 revoked. `pnpm sync` then stops with:
 
 > The Spotify refresh token is no longer valid […]. Run `pnpm auth` again, then `pnpm sync`.
@@ -169,7 +169,7 @@ scripts/  release, data fallback and security scan
 
 "Aurora": glass panels over blurred, drifting orbs painted with the colours of the cover in
 view. Colours come from the palette extracted at sync time; grey photo covers fall back to aurora
-tints, so the page never turns dull. Menus, tooltips and the header use a lighter, more blurred
+tints, so the page keeps its colour. Menus, tooltips and the header use a lighter, more blurred
 glass. Headings use Montserrat, the face of the covers; body text uses Inter. Accents are
 adjusted to meet WCAG AA contrast in both themes. Loading is animated: a splash record, a
 progress bar between pages, shimmering cover and player skeletons, rising sections and counting
