@@ -5,7 +5,13 @@
  * `main` and the credentials never leave `.env`.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -83,6 +89,28 @@ function publish(): void {
 const branch = git("rev-parse", "--abbrev-ref", "HEAD");
 if (branch !== "main") {
   console.error(`✗ Releases start from main (you are on "${branch}").`);
+  process.exit(1);
+}
+
+/* Pages only ever serves a released main: clean, in sync, and tagged by the Release workflow. */
+git("fetch", "--quiet", "--tags", "origin", "main");
+if (git("status", "--porcelain", "--untracked-files=no")) {
+  console.error("✗ Commit or stash your changes first. Nothing was published.");
+  process.exit(1);
+}
+if (git("rev-parse", "HEAD") !== git("rev-parse", "origin/main")) {
+  console.error("✗ main is not in sync with origin/main: pull or push first.");
+  process.exit(1);
+}
+const { version } = JSON.parse(
+  readFileSync(join(ROOT, "package.json"), "utf8"),
+) as { version: string };
+try {
+  git("rev-parse", "--quiet", "--verify", `refs/tags/v${version}`);
+} catch {
+  console.error(
+    `✗ v${version} is not released yet: wait for the Release workflow on main.`,
+  );
   process.exit(1);
 }
 

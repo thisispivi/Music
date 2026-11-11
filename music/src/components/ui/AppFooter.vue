@@ -64,7 +64,7 @@ const REPOSITORY = site.repository;
       <a
         v-if="REPOSITORY"
         v-tooltip="t('footer.changelog')"
-        :href="`${REPOSITORY}/blob/main/CHANGELOG.md`"
+        :href="`${REPOSITORY}/releases/tag/v${VERSION}`"
         target="_blank"
         rel="noopener"
       >

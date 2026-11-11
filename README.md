@@ -146,8 +146,9 @@ type checks, lints, tests, builds and scans the site, then publishes `music/dist
 (falling back to the sample issues before the first release). There is no `gh-pages` branch, and
 no secrets are needed: the workflow's own token reads the release.
 
-Releases of the app itself follow Semantic Versioning: see
-[Versioning](./docs/GUIDE.md#7-versioning) and the [changelog](./CHANGELOG.md).
+Releases of the app are automatic and follow Semantic Versioning: see
+[Versioning](./docs/GUIDE.md#7-versioning) and the
+[GitHub releases](https://github.com/thisispivi/Music/releases).
 
 ## Your data stays private
 
@@ -169,7 +170,7 @@ the built site.
 | [Selection](./docs/GUIDE.md#4-choosing-the-playlists)     | How playlists are picked and how to include or exclude one    |
 | [Expired token](./docs/GUIDE.md#5-when-the-token-expires) | What to do when the refresh token expires                     |
 | [Architecture](./docs/GUIDE.md#6-architecture)            | Adapter, repository, services, strategies, design and search  |
-| [Changelog](./CHANGELOG.md)                               | What changed in every version                                 |
+| [Releases](https://github.com/thisispivi/Music/releases)  | What changed in every version                                 |
 
 ## Project Structure
 
@@ -184,3 +185,17 @@ the built site.
 ├── eslint/            Repository-local ESLint rules
 └── docs/              Guide
 ```
+
+## Versioning and releases
+
+Releases are automatic and follow [Semantic Versioning](https://semver.org/).
+Every pull request that changes code bumps the version in `package.json`, as
+[AGENTS.md](./AGENTS.md#versioning-and-releases) describes. When CI passes on
+`main`, the Release workflow tags the new version, publishes the
+[GitHub release](https://github.com/thisispivi/Music/releases), and `pnpm release` then publishes the site from a clean, released `main`.
+Dependabot alerts and security updates are on; the `fix-vulnerabilities` skill
+triages them.
+
+## License
+
+[MIT](./LICENSE)

@@ -1,5 +1,7 @@
 # Changelog
 
+> Releases after v1.4.0 are published on [GitHub Releases](https://github.com/thisispivi/Music/releases); this file is no longer updated.
+
 All notable changes to this project. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). Data syncs are not listed.

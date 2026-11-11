@@ -1,11 +1,4 @@
-# Claude repository instructions
+@AGENTS.md
+@CODING_GUIDELINES.md
 
-- Workspace: `music/` (Vue webapp), `sync/` (Spotify sync, the only code that knows the Spotify API), `shared/` (domain model, schemas, series and security rules), `scripts/`.
-- Conventions follow TravelMap: JSDoc on every named declaration, block comments on their own line (no `//`), sorted imports, Prettier formatting. ESLint enforces them.
-- The UI reads data only through `PlaylistRepository`; statistics are pure functions in `music/src/services/stats`; sorting and filtering are strategies in `music/src/strategies`.
-- The repository is generic: series name, domain, description, owner and repository come only from the `SITE_*` variables in the gitignored `.env`, read through `site.config.ts` (`@site` in the app), which holds neutral defaults. Never hard-code them or commit personal values; the build writes the `CNAME`, which is never committed to `main`. Tests must not depend on `.env`.
-- Everything in code, URLs and comments is English; user-facing text goes through vue-i18n and lives only in `music/src/i18n/locales/` (`en-GB`, `it-IT`).
-- Search and filters use the shared fuzzy matcher in `music/src/utils/fuzzy.ts`; tooltips use `v-tooltip`, never `title` attributes.
-- `music/src/data/` is gitignored: `pnpm release` syncs and builds locally, then force-pushes only the build to the `gh-pages` branch; `pnpm data:ensure` writes sample data when it is missing. Never commit it to `main`.
-- Never commit `.env`, tokens or real user identifiers. Published data must pass `sync/src/sanitize.ts` and `pnpm security:scan`.
-- Before finishing: `pnpm check`, `pnpm build`, `pnpm security:scan`.
+Claude-specific notes only. Shared rules live in the two files imported above.
