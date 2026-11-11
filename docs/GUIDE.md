@@ -178,12 +178,16 @@ figures, all disabled by `prefers-reduced-motion`.
 ## 7. Versioning
 
 The app follows [Semantic Versioning](https://semver.org). The version is the `version` of the
-root `package.json`; the footer shows it, with the commit it was built from, and links to the
-[changelog](../CHANGELOG.md). To release a new version of the app (not a data sync):
+root `package.json`; the footer shows it, with the commit it was built from, and links to its
+[GitHub release](https://docs.github.com/repositories/releasing-projects-on-github). Releases are
+automatic:
 
-1. add an entry to `CHANGELOG.md`;
-2. run `pnpm version:patch`, `pnpm version:minor` or `pnpm version:major`;
-3. commit as `chore(release): vX.Y.Z`, tag `vX.Y.Z` and push both.
+1. every pull request that changes code bumps the version (`pnpm version:patch`,
+   `pnpm version:minor` or `pnpm version:major`), as [AGENTS.md](../AGENTS.md#versioning-and-releases)
+   describes;
+2. when CI passes on `main`, the Release workflow tags `vX.Y.Z` and publishes the GitHub release;
+3. `pnpm release` then publishes the site. It refuses to run unless `main` is clean, in sync with
+   `origin/main`, and its version is released.
 
 Data syncs (`pnpm release`) never change the version.
 
