@@ -3,31 +3,30 @@ packages:
   - "shared"
   - "sync"
 
-# Refuse freshly published releases for a week: most malicious publishes are
-# caught and yanked within days.
-minimumReleaseAge: 10080
-
+# Supply chain: only install versions published at least a day ago, refuse
+# git/tarball sub-dependencies, and refuse versions with weaker provenance than
+# an earlier one. A day, not longer, so Dependabot security fixes (opened as
+# soon as a fix ships) pass CI on the next run. Dependabot's own version
+# updates wait three days (cooldown in .github/dependabot.yml).
+minimumReleaseAge: 1440
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
 
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-
-# Audit exceptions. Each one needs a reason and is removed as soon as the
-# parents (eslint, @vue/test-utils > js-beautify) accept the fixed majors.
-# Both are dev-only tooling: neither package reaches the published site.
-auditConfig:
-  ignoreGhsas:
-    # minimatch < 11.0.1, via eslint: ReDoS on crafted globs; eslint only
-    # reads the repository's own config.
-    - GHSA-g3hv-75wg-m249
-    # glob 9–14.0.1, via @vue/test-utils > js-beautify: AbortSignal bypass;
-    # only used by the unit tests.
-    - GHSA-3g3m-2fjr-6pw4
+# Packages whose install scripts may run (true) or are skipped (false).
 allowBuilds:
-  esbuild: true
+  "esbuild": true
+  "sharp": true
 
 overrides:
-  "glob@>=9 <14.0.2": 14.0.2
-  "minimatch@>=7 <11.0.1": 11.0.1
+  # Security floors for ESLint's minimatch and js-beautify's glob (dev tooling).
+  # Each applies only to the vulnerable range; drop it once no consumer asks for one.
+  "glob@>=9 <14.0.2": ^14.0.2
+  "minimatch@>=7 <11.0.1": ^11.0.1
+
+auditConfig:
+  ignoreGhsas:
+    # picomatch ReDoS on repeated extglobs: every release up to 4.0.7 is affected
+    # and no fix exists yet. It is reached only through build and lint tooling
+    # that matches glob patterns this repository writes itself. Drop this entry
+    # once picomatch publishes a patched release.
+    - GHSA-fc5q-39xc-vjpf

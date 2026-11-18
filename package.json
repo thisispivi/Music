@@ -1,12 +1,12 @@
 {
   "name": "music-site",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.21.0",
   "engines": {
     "node": ">=22.22.0",
-    "pnpm": ">=10.28.0"
+    "pnpm": ">=12.21.0"
   },
   "scripts": {
     "auth": "pnpm --filter @music/sync auth",
@@ -20,7 +20,6 @@
     "lint": "eslint . --report-unused-disable-directives --max-warnings=0",
     "lint:fix": "eslint . --fix --max-warnings=0",
     "prepare": "husky",
-    "release": "tsx scripts/release.ts",
     "security:audit": "pnpm audit --audit-level=low",
     "security:scan": "tsx scripts/security-scan.ts",
     "sync": "pnpm --filter @music/sync sync",
@@ -28,27 +27,28 @@
     "typecheck": "pnpm data:ensure && pnpm -r --if-present typecheck && tsc -p scripts",
     "version:major": "pnpm version major --no-git-tag-version",
     "version:minor": "pnpm version minor --no-git-tag-version",
-    "version:patch": "pnpm version patch --no-git-tag-version"
+    "version:patch": "pnpm version patch --no-git-tag-version",
+    "deploy:pages": "tsx scripts/deploy-pages.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.6",
-    "eslint": "^10.14.0",
+    "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-jsdoc": "^65.4.3",
+    "eslint-plugin-jsdoc": "^65.4.9",
     "eslint-plugin-no-unsanitized": "^4.1.5",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "eslint-plugin-vue": "^10.12.0",
+    "eslint-plugin-vue": "^10.12.1",
     "globals": "^17.14.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.9.10",
+    "lint-staged": "^17.6.1",
+    "prettier": "^3.10.1",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.1",
+    "typescript-eslint": "^8.73.0",
     "vitest": "^5.1.0",
-    "vue-eslint-parser": "^10.4.1"
+    "vue-eslint-parser": "^10.4.2"
   }
 }

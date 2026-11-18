@@ -171,8 +171,8 @@ const COLUMNS: readonly { id: TrackSortId; className?: string }[] = [
                     >
                       <RouterLink
                         :to="{ name: 'artist', params: { id: artist.id } }"
-                        >{{ artist.name }}</RouterLink
-                      ><template v-if="index < track.artists.length - 1"
+                        >{{ artist.name }}</RouterLink><template
+                        v-if="index < track.artists.length - 1"
                         >,
                       </template>
                     </template>

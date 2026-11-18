@@ -16,7 +16,7 @@ coverage/
 .sync-cache/
 
 # Published data: written by `pnpm sync`, or `pnpm data:ensure` writes sample
-# data. `pnpm release` builds it into the site on the `gh-pages` branch.
+# data. `pnpm deploy:pages` builds it into the site on the `gh-pages` branch.
 music/src/data/
 
 # Local tooling.

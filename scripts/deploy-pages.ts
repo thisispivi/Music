@@ -1,5 +1,5 @@
 /*
- * `pnpm release`: sync the data, verify everything, build the site on this
+ * `pnpm deploy:pages`: sync the data, verify everything, build the site on this
  * machine and force-push only the build to the `gh-pages` branch, which
  * GitHub Pages serves. The branch keeps no history, the data never enters
  * `main` and the credentials never leave `.env`.
@@ -88,7 +88,7 @@ function publish(): void {
 
 const branch = git("rev-parse", "--abbrev-ref", "HEAD");
 if (branch !== "main") {
-  console.error(`✗ Releases start from main (you are on "${branch}").`);
+  console.error(`✗ Deploys start from main (you are on "${branch}").`);
   process.exit(1);
 }
 

@@ -22,7 +22,7 @@ const isSample = playlistRepository.meta().source === "fixtures";
       <strong>{{ $t("app.sampleData") }}</strong>
     </template>
     <template #command>
-      <code>pnpm release</code>
+      <code>pnpm deploy:pages</code>
     </template>
   </i18n-t>
 </template>
