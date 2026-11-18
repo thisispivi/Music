@@ -6,7 +6,7 @@
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 
-import { site } from "../../site.config.ts";
+import { site } from "../../../site.config.ts";
 import { loadEnv, writeEnvValue } from "./env.ts";
 import { SyncError } from "./errors.ts";
 import {

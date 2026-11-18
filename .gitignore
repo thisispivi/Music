@@ -17,7 +17,7 @@ coverage/
 
 # Published data: written by `pnpm sync`, or `pnpm data:ensure` writes sample
 # data. `pnpm deploy:pages` builds it into the site on the `gh-pages` branch.
-music/src/data/
+apps/music/src/data/
 
 # Local tooling.
 .DS_Store

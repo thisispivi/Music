@@ -17,14 +17,14 @@ const DATA_FILES = [
   "rotation.json",
 ];
 
-const dataDir = new URL("../music/src/data/", import.meta.url);
+const dataDir = new URL("../apps/music/src/data/", import.meta.url);
 const missing = DATA_FILES.filter(
   (file) => !existsSync(fileURLToPath(new URL(file, dataDir))),
 );
 
 if (missing.length > 0) {
   console.log(
-    `No data in music/src/data (missing ${missing.join(", ")}): writing the sample issues.`,
+    `No data in apps/music/src/data (missing ${missing.join(", ")}): writing the sample issues.`,
   );
   const result = spawnSync("pnpm", ["fixtures"], {
     cwd: ROOT,

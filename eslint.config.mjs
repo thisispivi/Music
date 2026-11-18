@@ -108,8 +108,8 @@ export default tseslint.config(
     },
   },
   {
-    files: ["music/src/**/*.{ts,vue}"],
-    ignores: ["music/src/repositories/**"],
+    files: ["apps/music/src/**/*.{ts,vue}"],
+    ignores: ["apps/music/src/repositories/**"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -125,14 +125,14 @@ export default tseslint.config(
     },
   },
   {
-    files: ["shared/src/**/*.ts"],
+    files: ["packages/shared/src/**/*.ts"],
     rules: {
       "no-restricted-imports": [
         "error",
         {
           patterns: [
             {
-              group: ["@/*", "**/music/**", "**/sync/**"],
+              group: ["@/*", "**/apps/music/**", "**/apps/sync/**"],
               message: "The shared domain cannot depend on an app.",
             },
           ],

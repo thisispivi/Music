@@ -9,7 +9,7 @@ import vue from "@vitejs/plugin-vue";
 import { loadEnv, type Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 
-import { siteFromEnv } from "../site.config.ts";
+import { siteFromEnv } from "../../site.config.ts";
 
 /*
  * Only SITE_ variables are read from the root .env: the credentials stay out
@@ -83,7 +83,7 @@ function siteIdentity(): Plugin {
 
 /* The app version is the workspace's; the commit comes from CI or the local checkout. */
 const { version } = JSON.parse(
-  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
 ) as { version: string };
 
 /**
@@ -131,7 +131,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
-      "@site": fileURLToPath(new URL("../site.config.ts", import.meta.url)),
+      "@site": fileURLToPath(new URL("../../site.config.ts", import.meta.url)),
     },
   },
   test: {

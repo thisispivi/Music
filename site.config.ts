@@ -4,7 +4,7 @@
  * and without them the site uses the neutral defaults below. The web app
  * reads the result for titles, links and the footer, the build writes `domain`
  * to the CNAME file, and the sync uses `series` as the default playlist name
- * prefix (see `sync/playlists.config.ts`).
+ * prefix (see `apps/sync/playlists.config.ts`).
  *
  * The browser bundle imports this file, so it must not read `.env` itself:
  * Vite passes only the `SITE_*` values in, and the sync scripts load the file

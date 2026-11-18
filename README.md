@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./music/public/brand/mark-vinyl-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./music/public/brand/mark-vinyl-light.svg">
-    <img alt="Logo: a record player" src="./music/public/brand/mark-vinyl-dark.svg" height="96">
+    <source media="(prefers-color-scheme: dark)" srcset="./apps/music/public/brand/mark-vinyl-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./apps/music/public/brand/mark-vinyl-light.svg">
+    <img alt="Logo: a record player" src="./apps/music/public/brand/mark-vinyl-dark.svg" height="96">
   </picture>
 </div>
 
@@ -133,9 +133,9 @@ Conventional Commits. CI repeats the full suite on every pull request and every 
 
 ### Runtime validation
 
-Spotify's responses are untrusted. `sync/src/spotify/schemas.ts` validates them with zod where they
+Spotify's responses are untrusted. `apps/sync/src/spotify/schemas.ts` validates them with zod where they
 enter the sync, so a changed API fails with the field named instead of publishing broken data.
-Before anything is written, `sync/src/sanitize.ts` parses the result through the domain schemas of
+Before anything is written, `apps/sync/src/sanitize.ts` parses the result through the domain schemas of
 `@music/shared`, which keep only declared fields.
 
 ## Deployment
@@ -146,7 +146,7 @@ Release workflow. It then:
 
 1. syncs from Spotify;
 2. runs `pnpm check`, `pnpm build` and `pnpm security:scan`;
-3. force-pushes only `music/dist` to the `gh-pages` branch, as a single commit with no history.
+3. force-pushes only `apps/music/dist` to the `gh-pages` branch, as a single commit with no history.
 
 It needs `SITE_DOMAIN` in `.env` and push access to `origin`. A push to `main` only runs the `CI`
 workflow, which verifies the code with the sample issues and publishes nothing. No GitHub secret is
@@ -156,7 +156,7 @@ needed. See [Publishing the site](./docs/GUIDE.md#publishing-the-site).
 
 - `.env` holds the client ID, client secret and refresh token, and is gitignored.
 - `.sync-cache/` keeps raw Spotify responses locally to save API calls, and is gitignored.
-- `music/src/data/` holds only the sanitized, public data the site shows. It is gitignored too and
+- `apps/music/src/data/` holds only the sanitized, public data the site shows. It is gitignored too and
   is never committed: it reaches only the built site on `gh-pages`.
 
 The sanitizer removes `added_by`, owner and collaborator ids and your account name. The security
@@ -188,12 +188,14 @@ triages them.
 
 ```text
 .
-├── music/             Vue web app (the published site)
-│   ├── public/        Static files: favicon, brand marks
-│   └── src/data/      Sanitized JSON (gitignored): sync output or sample issues
-├── sync/              Spotify auth, sync, adapter and sanitizer
-├── shared/            Domain model, schemas, series and security rules, fixtures
-├── scripts/           Release, data fallback and security scan
+├── apps/
+│   ├── music/         Vue web app (the published site)
+│   │   ├── public/    Static files: favicon, brand marks
+│   │   └── src/data/  Sanitized JSON (gitignored): sync output or sample issues
+│   └── sync/          Spotify auth, sync, adapter and sanitizer
+├── packages/
+│   └── shared/        Domain model, schemas, series and security rules, fixtures
+├── scripts/           Pages deploy, data fallback and security scan
 ├── eslint/            Repository-local ESLint rules
 └── docs/              Guide
 ```

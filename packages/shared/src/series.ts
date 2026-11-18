@@ -1,4 +1,4 @@
-import { site } from "../../site.config.ts";
+import { site } from "../../../site.config.ts";
 
 /** The series every published playlist belongs to, from SITE_SERIES in .env. */
 export const SERIES_PREFIX = site.series;
