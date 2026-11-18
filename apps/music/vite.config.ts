@@ -19,7 +19,7 @@ const siteEnv = process.env.VITEST
   ? {}
   : loadEnv(
       "production",
-      fileURLToPath(new URL("..", import.meta.url)),
+      fileURLToPath(new URL("../..", import.meta.url)),
       "SITE_",
     );
 const site = siteFromEnv(siteEnv);
