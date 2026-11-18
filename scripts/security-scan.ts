@@ -1,7 +1,7 @@
 /*
  * Fails when published data or the built site contains something that looks
  * like a credential, a user identifier or a forbidden key. Runs in
- * `pnpm release` and in CI. Usage: tsx scripts/security-scan.ts [paths…]
+ * `pnpm deploy:pages` and in CI. Usage: tsx scripts/security-scan.ts [paths…]
  */
 import { readdir, readFile, stat } from "node:fs/promises";
 import { extname, join, relative } from "node:path";

@@ -13,7 +13,7 @@ copy rules into them.
 - `music/` is the Vue webapp, `sync/` the Spotify sync (the only code that
   knows the Spotify API), `shared/` the domain model, schemas, series, and
   security rules, and `scripts/` the release, data, and security tooling.
-- `music/src/data/` is gitignored: `pnpm release` syncs and builds locally,
+- `music/src/data/` is gitignored: `pnpm deploy:pages` syncs and builds locally,
   then force-pushes only the build to the `gh-pages` branch; `pnpm data:ensure`
   writes sample data when it is missing. Never commit it to `main`.
 
@@ -39,7 +39,7 @@ pnpm check && pnpm build && pnpm security:scan
 
 `package.json` holds the version, and it is what triggers a release. When
 CI passes on `main` and that version has no tag yet, the Release workflow tags
-it and publishes the GitHub release with generated notes. `pnpm release` then
+it and publishes the GitHub release with generated notes. `pnpm deploy:pages` then
 publishes the site from your machine; it refuses to run unless `main` is clean,
 in sync with `origin/main`, and its version is released. Nobody releases by
 hand, and nothing is committed back to `main`.

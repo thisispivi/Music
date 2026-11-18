@@ -56,7 +56,7 @@ notice saying so.
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `pnpm auth`                                              | Authorization Code flow with PKCE on a local server; saves the refresh token to `.env`.      |
 | `pnpm sync`                                              | Downloads, adapts, sanitizes and writes the data. `pnpm sync -- --no-cache` skips the cache. |
-| `pnpm release`                                           | From `main`: sync, check, build, security scan, force-push the build to `gh-pages`.          |
+| `pnpm deploy:pages`                                      | From `main`: sync, check, build, security scan, force-push the build to `gh-pages`.          |
 | `pnpm dev`                                               | Web app dev server.                                                                          |
 | `pnpm build`                                             | Production build in `music/dist/`, with `404.html` for deep links on GitHub Pages.           |
 | `pnpm check`                                             | Type check, lint, format check and unit tests.                                               |
@@ -70,7 +70,7 @@ The script is called `release` because `deploy` is a built-in pnpm command.
 
 ### Publishing the site
 
-The site is built on your machine, so your data and credentials stay out of `main`. `pnpm release`
+The site is built on your machine, so your data and credentials stay out of `main`. `pnpm deploy:pages`
 needs `SITE_DOMAIN` in `.env` and push access to `origin`:
 
 1. it syncs, then runs `pnpm check`, `pnpm build` and `pnpm security:scan`;
@@ -89,7 +89,7 @@ variables in the gitignored `.env`, so there is nothing to edit or commit:
 | Variable                            | Used for                                                                 |
 | ----------------------------------- | ------------------------------------------------------------------------ |
 | `SITE_SERIES`                       | Page titles, the playlist eyebrow and the sync's default name prefix     |
-| `SITE_DOMAIN`                       | Document titles and the `CNAME` file; `pnpm release` needs it            |
+| `SITE_DOMAIN`                       | Document titles and the `CNAME` file; `pnpm deploy:pages` needs it       |
 | `SITE_DESCRIPTION`                  | The search-engine and link-preview description                           |
 | `SITE_OWNER_NAME`, `SITE_OWNER_URL` | The "Made by" footer link; hidden unless both are set                    |
 | `SITE_REPOSITORY`                   | Source code, changelog and commit links in the footer; hidden when unset |
@@ -186,10 +186,10 @@ automatic:
    `pnpm version:minor` or `pnpm version:major`), as [AGENTS.md](../AGENTS.md#versioning-and-releases)
    describes;
 2. when CI passes on `main`, the Release workflow tags `vX.Y.Z` and publishes the GitHub release;
-3. `pnpm release` then publishes the site. It refuses to run unless `main` is clean, in sync with
+3. `pnpm deploy:pages` then publishes the site. It refuses to run unless `main` is clean, in sync with
    `origin/main`, and its version is released.
 
-Data syncs (`pnpm release`) never change the version.
+Data syncs (`pnpm deploy:pages`) never change the version.
 
 ## 8. Localization
 
@@ -206,7 +206,7 @@ The repository is public:
   secrets are used;
 - the bundle holds no token and never calls Spotify;
 - the published data is not in `main`: it reaches only the built site on `gh-pages`, which only
-  `pnpm release` writes after the security scan passes;
+  `pnpm deploy:pages` writes after the security scan passes;
 - the sanitizer whitelists the domain fields, rejects forbidden keys and removes account and
   collaborator identifiers from playlist names and descriptions;
 - `pnpm security:scan` fails on anything that looks like a Spotify token, a Bearer header, a

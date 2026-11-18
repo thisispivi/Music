@@ -75,7 +75,7 @@ keyboard navigation and reduced-motion support.
    and prints why each other playlist was skipped.
 3. The adapter maps Spotify's JSON onto the domain model, and the sanitizer drops anything that
    identifies people.
-4. `pnpm release` verifies everything and builds the static site on your machine.
+4. `pnpm deploy:pages` verifies everything and builds the static site on your machine.
 5. It force-pushes only the build to the `gh-pages` branch, which GitHub Pages serves. `main` never
    holds your data or your identity.
 
@@ -101,7 +101,7 @@ To publish your own playlists, fill in `.env` from `.env.example`, including `SI
 
 ```bash
 pnpm auth      # once, and again when the token expires (every 6 months)
-pnpm release   # sync, verify, build and push the site to gh-pages
+pnpm deploy:pages   # sync, verify, build and push the site to gh-pages
 ```
 
 Then, once, set Settings → Pages → Source to the `gh-pages` branch.
@@ -140,7 +140,7 @@ Before anything is written, `sync/src/sanitize.ts` parses the result through the
 
 ## Deployment
 
-`pnpm release` publishes the site from your machine. It refuses to run unless you are on `main`,
+`pnpm deploy:pages` publishes the site from your machine. It refuses to run unless you are on `main`,
 `main` is clean and in sync with `origin/main`, and its version has already been released by the
 Release workflow. It then:
 
@@ -168,7 +168,7 @@ Releases are automatic and follow [Semantic Versioning](https://semver.org/).
 Every pull request that changes code bumps the version in `package.json`, as
 [AGENTS.md](./AGENTS.md#versioning-and-releases) describes. When CI passes on
 `main`, the Release workflow tags the new version and publishes the
-[GitHub release](https://github.com/thisispivi/Music/releases). `pnpm release` then publishes the
+[GitHub release](https://github.com/thisispivi/Music/releases). `pnpm deploy:pages` then publishes the
 site from a clean, released `main`. See [Versioning](./docs/GUIDE.md#7-versioning).
 Dependabot alerts and security updates are on, and the `fix-vulnerabilities` skill
 triages them.
