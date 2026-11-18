@@ -30,7 +30,7 @@ Constraints of the current Web API that the sync follows:
 - audio-features, audio-analysis, recommendations, related-artists, artist top-tracks and the
   batch endpoints no longer exist, and `popularity`, `followers` and `label` are not used;
 - artist pictures need one `GET /artists/{id}` per artist. Every credited artist is fetched by
-  default (`artistImages` in `sync/playlists.config.ts` can cap it); responses are cached for 30
+  default (`artistImages` in `apps/sync/playlists.config.ts` can cap it); responses are cached for 30
   days, so later syncs only ask for new artists.
 
 ## 2. First run
@@ -39,14 +39,14 @@ Constraints of the current Web API that the sync follows:
 pnpm install
 cp .env.example .env    # fill in SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REDIRECT_URI
 pnpm auth               # authorize once; saves SPOTIFY_REFRESH_TOKEN to .env
-pnpm sync               # downloads the playlists and writes music/src/data/*.json
+pnpm sync               # downloads the playlists and writes apps/music/src/data/*.json
 pnpm dev                # http://localhost:5173
 ```
 
 `SPOTIFY_REDIRECT_URI` must match a Redirect URI of the app exactly: `pnpm auth` listens on
 that port and path, prints the authorization link and waits for Spotify to redirect back.
 
-`music/src/data/` is gitignored. When it is empty, `pnpm dev`, `pnpm build`, `pnpm check` and
+`apps/music/src/data/` is gitignored. When it is empty, `pnpm dev`, `pnpm build`, `pnpm check` and
 `pnpm test` first write invented sample issues there (`pnpm data:ensure`), and the site shows a
 notice saying so.
 
@@ -58,12 +58,12 @@ notice saying so.
 | `pnpm sync`                                              | Downloads, adapts, sanitizes and writes the data. `pnpm sync -- --no-cache` skips the cache. |
 | `pnpm deploy:pages`                                      | From `main`: sync, check, build, security scan, force-push the build to `gh-pages`.          |
 | `pnpm dev`                                               | Web app dev server.                                                                          |
-| `pnpm build`                                             | Production build in `music/dist/`, with `404.html` for deep links on GitHub Pages.           |
+| `pnpm build`                                             | Production build in `apps/music/dist/`, with `404.html` for deep links on GitHub Pages.      |
 | `pnpm check`                                             | Type check, lint, format check and unit tests.                                               |
 | `pnpm security:scan`                                     | Looks for tokens, secrets, user ids and forbidden keys in the data and the build.            |
 | `pnpm security:audit`                                    | `pnpm audit` of the dependencies.                                                            |
 | `pnpm fixtures`                                          | Writes the invented sample data, replacing what is there.                                    |
-| `pnpm data:ensure`                                       | Writes the sample data only when `music/src/data/` is missing a file.                        |
+| `pnpm data:ensure`                                       | Writes the sample data only when `apps/music/src/data/` is missing a file.                   |
 | `pnpm version:patch` · `version:minor` · `version:major` | Bumps the app version.                                                                       |
 
 The script is called `release` because `deploy` is a built-in pnpm command.
@@ -74,7 +74,7 @@ The site is built on your machine, so your data and credentials stay out of `mai
 needs `SITE_DOMAIN` in `.env` and push access to `origin`:
 
 1. it syncs, then runs `pnpm check`, `pnpm build` and `pnpm security:scan`;
-2. it force-pushes only `music/dist` to the `gh-pages` branch, as a single commit with no history.
+2. it force-pushes only `apps/music/dist` to the `gh-pages` branch, as a single commit with no history.
 
 Once, set Settings → Pages → Source to the `gh-pages` branch. The built site contains the
 published data, so that branch holds it in built form. A push to `main` only runs the `CI`
@@ -98,13 +98,13 @@ Without them the site uses the neutral defaults in [`site.config.ts`](../site.co
 public by design, because the site shows them; only the `SITE_*` variables reach the build, never
 the Spotify credentials.
 
-Interface texts are in `music/src/i18n/locales/` and do not mention the series by name. The app is
+Interface texts are in `apps/music/src/i18n/locales/` and do not mention the series by name. The app is
 served from the root of the domain, so it needs a custom domain rather than a
 `github.io/<repository>` path.
 
 ## 4. Choosing the playlists
 
-The rules live in [`sync/playlists.config.ts`](../sync/playlists.config.ts):
+The rules live in [`apps/sync/playlists.config.ts`](../apps/sync/playlists.config.ts):
 
 - the starting point is `GET /me/playlists`;
 - only playlists you own are considered;
@@ -139,25 +139,25 @@ to `.env` automatically.
 ## 6. Architecture
 
 ```text
-music/    web app: reads only the static JSON, knows nothing about the Spotify API
-sync/     downloads, adapts and sanitizes the data
-shared/   domain model, zod schemas, series and security rules, fixtures
-scripts/  release, data fallback and security scan
+apps/music/       web app: reads only the static JSON, knows nothing about the Spotify API
+apps/sync/        downloads, adapts and sanitizes the data
+packages/shared/  domain model, zod schemas, series and security rules, fixtures
+scripts/          Pages deploy, data fallback and security scan
 ```
 
-- **Adapter** (`sync/src/adapter.ts`): maps the Spotify DTOs, validated in
-  `sync/src/spotify/schemas.ts`, onto `shared/src/domain.ts`. All API knowledge lives in `sync/`.
-- **Client** (`sync/src/spotify/client.ts`): queued requests with a minimum spacing, retries with
+- **Adapter** (`apps/sync/src/adapter.ts`): maps the Spotify DTOs, validated in
+  `apps/sync/src/spotify/schemas.ts`, onto `packages/shared/src/domain.ts`. All API knowledge lives in `apps/sync/`.
+- **Client** (`apps/sync/src/spotify/client.ts`): queued requests with a minimum spacing, retries with
   exponential backoff on 429 (honouring `Retry-After`), 5xx and network errors, a token refresh
   on 401, and a disk cache in `.sync-cache/` keyed by each playlist's `snapshot_id`.
-- **Repository** (`music/src/repositories/PlaylistRepository.ts`): the only module that imports
+- **Repository** (`apps/music/src/repositories/PlaylistRepository.ts`): the only module that imports
   the JSON, enforced by ESLint.
-- **Services** (`music/src/services/stats/`): pure, tested functions for summaries, rankings,
+- **Services** (`apps/music/src/services/stats/`): pure, tested functions for summaries, rankings,
   per-year heatmaps, release distribution, timeline gaps, recurring artists, discovery and
   repeated tracks.
-- **Strategies** (`music/src/strategies/`): one strategy per sort or filter, composed with
+- **Strategies** (`apps/music/src/strategies/`): one strategy per sort or filter, composed with
   `sortWith`, `filterWith`, `chainSorts` and `withDirection`.
-- **Fuzzy search** (`music/src/utils/fuzzy.ts`): text is folded (no case, no accents, "ə" read as
+- **Fuzzy search** (`apps/music/src/utils/fuzzy.ts`): text is folded (no case, no accents, "ə" read as
   "e"), and every query word must match a word by substring, word prefix, typo-tolerant prefix
   (no typos up to 3 letters, 1 up to 6, 2 from 7) or, last, letters in order.
 - **UI**: Pinia stores for the theme and the showcase filters; composables for the catalogue,
@@ -195,7 +195,7 @@ Data syncs (`pnpm deploy:pages`) never change the version.
 
 The site is in English (`en-GB`) and Italian (`it-IT`). The first visit follows the browser
 language and the menu choice is remembered. Code, URLs and comments are in English; texts live
-only in `music/src/i18n/locales/*.json`. A test fails when a key is missing from a language or
+only in `apps/music/src/i18n/locales/*.json`. A test fails when a key is missing from a language or
 when the code uses a key that does not exist.
 
 ## 9. Security

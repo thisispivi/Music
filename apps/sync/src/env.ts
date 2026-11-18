@@ -7,7 +7,9 @@ import { z } from "zod";
 import { SyncError } from "./errors.ts";
 
 /** The repository's `.env`, the only place credentials live. */
-export const ENV_PATH = fileURLToPath(new URL("../../.env", import.meta.url));
+export const ENV_PATH = fileURLToPath(
+  new URL("../../../.env", import.meta.url),
+);
 
 const envSchema = z.object({
   SPOTIFY_CLIENT_ID: z.string().min(1, "SPOTIFY_CLIENT_ID is missing"),

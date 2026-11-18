@@ -10,10 +10,10 @@ copy rules into them.
 
 ## Repository layout
 
-- `music/` is the Vue webapp, `sync/` the Spotify sync (the only code that
-  knows the Spotify API), `shared/` the domain model, schemas, series, and
+- `apps/music/` is the Vue webapp, `apps/sync/` the Spotify sync (the only code that
+  knows the Spotify API), `packages/shared/` the domain model, schemas, series, and
   security rules, and `scripts/` the release, data, and security tooling.
-- `music/src/data/` is gitignored: `pnpm deploy:pages` syncs and builds locally,
+- `apps/music/src/data/` is gitignored: `pnpm deploy:pages` syncs and builds locally,
   then force-pushes only the build to the `gh-pages` branch; `pnpm data:ensure`
   writes sample data when it is missing. Never commit it to `main`.
 
@@ -33,7 +33,7 @@ pnpm check && pnpm build && pnpm security:scan
   commit personal values; the build writes the `CNAME`. Tests must not depend
   on `.env`.
 - Never commit `.env`, tokens, or real user identifiers. Published data must
-  pass `sync/src/sanitize.ts` and `pnpm security:scan`.
+  pass `apps/sync/src/sanitize.ts` and `pnpm security:scan`.
 
 ## Versioning and releases
 

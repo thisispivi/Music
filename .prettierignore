@@ -4,4 +4,4 @@ pnpm-lock.yaml
 .sync-cache/
 
 # Written by `pnpm sync` or `pnpm data:ensure`.
-music/src/data/
+apps/music/src/data/

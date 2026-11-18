@@ -17,7 +17,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const DIST = join(ROOT, "music/dist");
+const DIST = join(ROOT, "apps/music/dist");
 const PAGES_BRANCH = "gh-pages";
 
 /**

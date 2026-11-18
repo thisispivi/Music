@@ -8,10 +8,10 @@ import { extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
 
-import { findSecrets } from "../shared/src/security.ts";
+import { findSecrets } from "../packages/shared/src/security.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const DEFAULT_TARGETS = ["music/src/data", "music/dist"];
+const DEFAULT_TARGETS = ["apps/music/src/data", "apps/music/dist"];
 const TEXT_EXTENSIONS = new Set([
   ".json",
   ".js",

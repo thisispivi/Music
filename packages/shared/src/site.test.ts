@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { siteFromEnv } from "../../site.config.ts";
+import { siteFromEnv } from "../../../site.config.ts";
 
 describe("siteFromEnv", () => {
   it("is neutral without variables", () => {

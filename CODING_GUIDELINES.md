@@ -10,17 +10,17 @@ TravelMap's guidelines.
 - Prefer the least code that fully solves the task: platform features first,
   then an installed dependency, then new code.
 - Everything in code, URLs, and comments is English. User-facing text goes
-  through vue-i18n and lives only in `music/src/i18n/locales/` (`en-GB`,
+  through vue-i18n and lives only in `apps/music/src/i18n/locales/` (`en-GB`,
   `it-IT`), both updated together.
 
 ## Architecture
 
 - The UI reads data only through `PlaylistRepository`.
-- Statistics are pure functions in `music/src/services/stats`; sorting and
-  filtering are strategies in `music/src/strategies`.
-- Search and filters use the shared fuzzy matcher in `music/src/utils/fuzzy.ts`.
+- Statistics are pure functions in `apps/music/src/services/stats`; sorting and
+  filtering are strategies in `apps/music/src/strategies`.
+- Search and filters use the shared fuzzy matcher in `apps/music/src/utils/fuzzy.ts`.
 - Untrusted data (Spotify responses, published JSON) is validated with the Zod
-  schemas in `shared/` at its boundary; infer types from the schemas.
+  schemas in `packages/shared/` at its boundary; infer types from the schemas.
 
 ## Style
 
