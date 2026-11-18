@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 /** Default cache folder, gitignored. */
 export const CACHE_DIR = fileURLToPath(
-  new URL("../../../.sync-cache/", import.meta.url),
+  new URL("../../../../.sync-cache/", import.meta.url),
 );
 
 /**
