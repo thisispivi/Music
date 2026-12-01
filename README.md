@@ -226,6 +226,21 @@ triages them.
 └── docs/              Guide
 ```
 
+## Credits
+
+- Playlist, track, album, and artist data, covers, and the embedded player come
+  from [Spotify](https://developer.spotify.com/). Spotify is a trademark of
+  Spotify AB. This project is independent and is not affiliated with or
+  endorsed by Spotify.
+- The fonts are [Inter](https://rsms.me/inter/) and
+  [Montserrat](https://fonts.google.com/specimen/Montserrat), bundled through
+  [Fontsource](https://fontsource.org/) under the
+  [SIL Open Font License](https://openfontlicense.org/).
+- Language flags are from [circle-flags](https://github.com/HatScripts/circle-flags),
+  licensed under the [MIT License](https://github.com/HatScripts/circle-flags/blob/gh-pages/LICENSE).
+- Cover palettes are extracted with [sharp](https://sharp.pixelplumbing.com/)
+  (Apache 2.0).
+
 ## License
 
 [MIT](./LICENSE)
