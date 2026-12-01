@@ -6,7 +6,7 @@
   </picture>
 </div>
 
-# [Music](https://github.com/thisispivi/Music)
+# [Music](https://music.pivi.dev/)
 
 A static site for your own Spotify playlist series, built with Vue 3, TypeScript and Vite. It shows
 every issue with its cover, tracklist and the official Spotify player, plus statistics, a release
@@ -70,6 +70,15 @@ keyboard navigation and reduced-motion support.
 
 ## How it works
 
+```mermaid
+flowchart LR
+    Spotify["Spotify Web API"] --> Sync["pnpm sync"]
+    Sync --> Sanitizer["Adapter and sanitizer"]
+    Sanitizer --> Data[("Sanitized JSON (gitignored)")]
+    Data --> Build["pnpm deploy:pages build"]
+    Build --> Pages["gh-pages branch on GitHub Pages"]
+```
+
 1. `pnpm auth` authorizes the Spotify app once and stores the refresh token in `.env`.
 2. `pnpm sync` reads your playlists, keeps the ones you own whose name starts with your series name
    and prints why each other playlist was skipped.
@@ -108,6 +117,23 @@ Then, once, set Settings → Pages → Source to the `gh-pages` branch.
 
 You need a Spotify Premium account, because Spotify apps in Development Mode only work for Premium
 owners. The [guide](./docs/GUIDE.md#1-spotify-app) covers the app setup.
+
+### Commands
+
+Run them from the repository root.
+
+| Command               | What it does                                                  |
+| --------------------- | ------------------------------------------------------------- |
+| `pnpm dev`            | Starts the development server                                 |
+| `pnpm auth`           | Authorizes the Spotify app and stores the refresh token       |
+| `pnpm sync`           | Downloads and sanitizes your playlists                        |
+| `pnpm check`          | Types, lint, formatting, and unit tests                       |
+| `pnpm build`          | Production build                                              |
+| `pnpm security:scan`  | Fails if a token, secret, or user identifier reaches the data |
+| `pnpm security:audit` | Dependency audit                                              |
+| `pnpm deploy:pages`   | Syncs, verifies, builds, and pushes the site to `gh-pages`    |
+| `pnpm lint:fix`       | Fixes lint errors                                             |
+| `pnpm format`         | Fixes formatting                                              |
 
 ### Your own series
 
@@ -152,7 +178,7 @@ It needs `SITE_DOMAIN` in `.env` and push access to `origin`. A push to `main` o
 workflow, which verifies the code with the sample issues and publishes nothing. No GitHub secret is
 needed. See [Publishing the site](./docs/GUIDE.md#publishing-the-site).
 
-### Data and credentials
+## Security
 
 - `.env` holds the client ID, client secret and refresh token, and is gitignored.
 - `.sync-cache/` keeps raw Spotify responses locally to save API calls, and is gitignored.
