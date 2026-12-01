@@ -1,9 +1,5 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./apps/music/public/brand/mark-vinyl-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./apps/music/public/brand/mark-vinyl-light.svg">
-    <img alt="Music logo" src="./apps/music/public/brand/mark-vinyl-dark.svg" height="96">
-  </picture>
+  <img alt="Music banner" src="./apps/music/public/brand/banner.svg" width="100%">
 </div>
 
 # [Music](https://music.pivi.dev/)
