@@ -15,10 +15,10 @@
     "@music/shared": "workspace:*",
     "circle-flags": "^2.8.3",
     "pinia": "^4.1.0",
-    "remeda": "^2.62.2",
+    "remeda": "^2.62.4",
     "vue": "^3.5.46",
-    "vue-i18n": "^11.4.23",
-    "vue-router": "^5.5.1"
+    "vue-i18n": "^11.4.24",
+    "vue-router": "^5.5.3"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -27,8 +27,8 @@
     "happy-dom": "^21.0.4",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   }
 }
