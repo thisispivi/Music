@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "@music/shared": "workspace:*",
-    "remeda": "^2.62.2",
-    "sharp": "^0.35.5",
+    "remeda": "^2.62.4",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
