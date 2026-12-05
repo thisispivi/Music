@@ -1,0 +1,1 @@
+import{N as e,O as t}from"./index-BYB0MEmD.js";function n(n,r){let{t:i}=e.global;return{text:n.name,image:n.coverUrl,detail:r??`${t(n.firstAddedAt)} · ${i(`common.tracks`,{n:n.trackCount},n.trackCount)}`}}export{n as t};

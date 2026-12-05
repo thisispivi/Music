@@ -1,0 +1,1 @@
+import{K as e,M as t}from"./vendor-oahqYgFd.js";function n(){let n=e(!1);return t(()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>n.value=!0))}),n}export{n as t};
