@@ -245,7 +245,7 @@ Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://gi
   [Fontsource](https://fontsource.org/) under the
   [SIL Open Font License](https://openfontlicense.org/).
 - Language flags are from [circle-flags](https://github.com/HatScripts/circle-flags),
-  licensed under the [MIT License](https://github.com/HatScripts/circle-flags/blob/gh-pages/LICENSE).
+  licensed under the [MIT License](https://github.com/HatScripts/circle-flags/blob/gh-pages/LICENSE.md).
 - Some icons are from [Lucide](https://lucide.dev/), licensed under the
   [ISC License](https://lucide.dev/license).
 - Cover palettes are extracted with [sharp](https://sharp.pixelplumbing.com/)
