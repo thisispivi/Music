@@ -17,6 +17,16 @@ appear only in the site you publish. A fresh clone ships with invented sample is
 runs without a Spotify login. The [guide](./docs/GUIDE.md) covers the complete setup and release
 workflow.
 
+## Screenshots
+
+Shown with the built-in sample issues.
+
+![Playlist grid with search, sorting and filters](./docs/screenshots/home.jpg)
+
+![Issue page with its track list](./docs/screenshots/issue.jpg)
+
+![Statistics with the most featured artists and albums](./docs/screenshots/stats.jpg)
+
 ## Tech Stack
 
 - **Web app**: Vue 3 with `<script setup>`, Vue Router, Pinia, vue-i18n, and hand-made SVG and
