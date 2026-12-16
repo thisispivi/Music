@@ -1,20 +1,20 @@
 <script setup lang="ts">
 /**
  * AppFooter component
- * Spotify attribution, data date, app version and links to the curator's
- * page and to the source code, all from site.config.ts.
+ * Spotify attribution, data date and links to the curator's page and to the
+ * source code from site.config.ts, then the project's About.
  */
 import { site } from "@site";
 import { useI18n } from "vue-i18n";
 
 import SpotifyMark from "@/components/player/SpotifyMark.vue";
 import AppIcon from "@/components/ui/AppIcon.vue";
+import ProjectAbout from "@/components/ui/ProjectAbout.vue";
 import { playlistRepository } from "@/repositories/PlaylistRepository.ts";
 import { formatDate } from "@/utils/format.ts";
 
 const { t } = useI18n();
 const meta = playlistRepository.meta();
-const VERSION = __APP_VERSION__;
 const COMMIT = __APP_COMMIT__;
 const REPOSITORY = site.repository;
 </script>
@@ -59,17 +59,7 @@ const REPOSITORY = site.repository;
     </nav>
     <p class="footer__meta muted tabular">
       {{ t("footer.updated", { date: formatDate(meta.generatedAt) }) }}
-      <template v-if="!REPOSITORY"> · v{{ VERSION }}</template>
-      <template v-else> · </template>
-      <a
-        v-if="REPOSITORY"
-        v-tooltip="t('footer.changelog')"
-        :href="`${REPOSITORY}/releases/tag/v${VERSION}`"
-        target="_blank"
-        rel="noopener"
-      >
-        v{{ VERSION }}</a
-      ><template v-if="COMMIT && REPOSITORY">
+      <template v-if="COMMIT && REPOSITORY">
         ·
         <a
           v-tooltip="t('footer.commit')"
@@ -80,6 +70,7 @@ const REPOSITORY = site.repository;
         ></template
       >
     </p>
+    <ProjectAbout class="footer__about" />
   </footer>
 </template>
 
@@ -141,9 +132,11 @@ const REPOSITORY = site.repository;
 .footer__icon--heart {
   color: #f472b6;
 }
-.footer__meta {
+.footer__meta,
+.footer__about {
   grid-column: 1 / -1;
 }
+.footer :deep(.about a),
 .footer__meta a {
   text-decoration: none;
   border-radius: 5px;
@@ -152,6 +145,7 @@ const REPOSITORY = site.repository;
     background 160ms ease,
     box-shadow 160ms ease;
 }
+.footer :deep(.about a:hover),
 .footer__meta a:hover {
   color: var(--accent);
   background: color-mix(in oklab, var(--accent) 16%, transparent);

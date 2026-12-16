@@ -32,7 +32,6 @@
     "madeBy": "Fatto da {owner}",
     "source": "Codice sorgente",
     "updated": "Dati aggiornati al {date}",
-    "changelog": "Cosa c'è di nuovo in questa versione",
     "commit": "Il commit da cui è stato costruito il sito"
   },
   "common": {
@@ -242,5 +241,18 @@
     "glyphInfo": "Ogni playlist disegnata dai suoi brani: un raggio per brano, in ordine in senso orario dall'alto. Più è lungo, più dura il brano; il colore dice quando è uscito, dal viola (vecchio) al rosa (recente). Un puntino in cima segna i brani espliciti, il disco al centro ha il colore della copertina.",
     "glyphOf": "Il glifo",
     "glyphWall": "Vedi tutti i glifi"
+  },
+  "about": {
+    "by": "Progetto di {author}",
+    "source": "Codice del progetto",
+    "newTab": "(si apre in una nuova scheda)",
+    "credits": "Crediti",
+    "uses": {
+      "spotify": "dati delle playlist, copertine e player",
+      "font": "font, SIL Open Font License",
+      "flags": "bandiere delle lingue, MIT",
+      "icons": "alcune icone, ISC",
+      "palettes": "palette delle copertine, Apache 2.0"
+    }
   }
 }
