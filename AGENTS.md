@@ -35,6 +35,10 @@ pnpm check && pnpm build && pnpm security:scan
 - Never commit `.env`, tokens, or real user identifiers. Published data must
   pass `apps/sync/src/sanitize.ts` and `pnpm security:scan`.
 
+- New UI follows the app's own style (the glass surfaces, tokens and shared
+  classes in `apps/music/src/styles/main.css`) unless the task says otherwise.
+  A design borrowed from another project lends its layout, not its look.
+
 ## Versioning and releases
 
 `package.json` holds the version, and it is what triggers a release. When
@@ -56,7 +60,7 @@ following [Semantic Versioning](https://semver.org/):
 
 - Compare against the last tag (`git describe --tags --abbrev=0`) and pick
   the highest bump the change needs. Bump once per pull request.
-- The footer shows the version and links to its release and commit.
+- The footer shows the version and commit and links to both.
 - Never create tags, GitHub releases, or changelog entries yourself.
 - The pull request title is the release note. The "Version bump" check fails
   when code changes without a bump, unless the title type is `docs`, `test`,

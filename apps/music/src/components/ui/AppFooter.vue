@@ -1,85 +1,59 @@
 <script setup lang="ts">
 /**
  * AppFooter component
- * Spotify attribution, data date and links to the curator's page and to the
- * source code from site.config.ts, then the project's About.
+ * When the data was synced, the version and commit the site was built from, and
+ * the About dialog. The links to them need the repository of site.config.ts.
  */
 import { site } from "@site";
 import { useI18n } from "vue-i18n";
 
-import SpotifyMark from "@/components/player/SpotifyMark.vue";
-import AppIcon from "@/components/ui/AppIcon.vue";
 import ProjectAbout from "@/components/ui/ProjectAbout.vue";
 import { playlistRepository } from "@/repositories/PlaylistRepository.ts";
 import { formatDate } from "@/utils/format.ts";
 
 const { t } = useI18n();
 const meta = playlistRepository.meta();
+const VERSION = __APP_VERSION__;
 const COMMIT = __APP_COMMIT__;
 const REPOSITORY = site.repository;
 </script>
 
 <template>
   <footer class="footer">
-    <div class="footer__spotify">
-      <SpotifyMark class="footer__logo" />
-      <i18n-t keypath="footer.spotify" tag="p" scope="global">
-        <template #spotify>
-          <a href="https://open.spotify.com" target="_blank" rel="noopener"
-            >Spotify</a
-          >
-        </template>
-      </i18n-t>
-    </div>
-    <nav
-      v-if="site.owner || REPOSITORY"
-      class="footer__links"
-      :aria-label="t('footer.links')"
-    >
-      <a
-        v-if="site.owner"
-        :href="site.owner.url"
-        target="_blank"
-        rel="noopener"
-        class="footer__link"
-      >
-        <AppIcon name="heart" class="footer__icon footer__icon--heart" />
-        {{ t("footer.madeBy", { owner: site.owner.name }) }}
-      </a>
-      <a
-        v-if="REPOSITORY"
-        :href="REPOSITORY"
-        target="_blank"
-        rel="noopener"
-        class="footer__link"
-      >
-        <AppIcon name="code" class="footer__icon" />
-        {{ t("footer.source") }}
-      </a>
-    </nav>
     <p class="footer__meta muted tabular">
       {{ t("footer.updated", { date: formatDate(meta.generatedAt) }) }}
-      <template v-if="COMMIT && REPOSITORY">
+      <template v-if="REPOSITORY">
         ·
         <a
-          v-tooltip="t('footer.commit')"
-          :href="`${REPOSITORY}/commit/${COMMIT}`"
+          v-tooltip="t('footer.release')"
+          :href="`${REPOSITORY}/releases/tag/v${VERSION}`"
           target="_blank"
           rel="noopener"
-          >{{ COMMIT.slice(0, 7) }}</a
-        ></template
-      >
+          >v{{ VERSION }}</a
+        >
+        <template v-if="COMMIT">
+          ·
+          <a
+            v-tooltip="t('footer.commit')"
+            :href="`${REPOSITORY}/commit/${COMMIT}`"
+            target="_blank"
+            rel="noopener"
+            >{{ COMMIT.slice(0, 7) }}</a
+          >
+        </template>
+      </template>
     </p>
-    <ProjectAbout class="footer__about" />
+    <ProjectAbout />
   </footer>
 </template>
 
 <style scoped>
 .footer {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px 24px;
-  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
+  justify-content: space-between;
   max-inline-size: 1200px;
   margin: 56px auto 0;
   padding: 24px var(--gutter) 0;
@@ -94,47 +68,6 @@ const REPOSITORY = site.repository;
 }
 .footer p {
   margin: 0;
-}
-.footer__spotify {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  max-inline-size: 60ch;
-}
-.footer__logo {
-  flex: none;
-  font-size: 22px;
-  color: var(--spotify);
-}
-.footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
-}
-.footer__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass);
-  font-weight: 600;
-  text-decoration: none;
-}
-.footer__link:hover {
-  background: var(--glass-strong);
-}
-.footer__icon {
-  color: var(--accent);
-}
-.footer__icon--heart {
-  color: #f472b6;
-}
-.footer__meta,
-.footer__about {
-  grid-column: 1 / -1;
 }
 .footer__meta a {
   text-decoration: none;
@@ -151,11 +84,7 @@ const REPOSITORY = site.repository;
 }
 @media (max-width: 640px) {
   .footer {
-    grid-template-columns: minmax(0, 1fr);
     --tabs-room: 76px;
-  }
-  .footer__links {
-    justify-content: flex-start;
   }
 }
 </style>

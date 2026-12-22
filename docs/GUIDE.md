@@ -86,13 +86,13 @@ is needed.
 The repository names no particular series. Everything that identifies yours goes in `SITE_*`
 variables in the gitignored `.env`, so there is nothing to edit or commit:
 
-| Variable                            | Used for                                                                 |
-| ----------------------------------- | ------------------------------------------------------------------------ |
-| `SITE_SERIES`                       | Page titles, the playlist eyebrow and the sync's default name prefix     |
-| `SITE_DOMAIN`                       | Document titles and the `CNAME` file; `pnpm deploy:pages` needs it       |
-| `SITE_DESCRIPTION`                  | The search-engine and link-preview description                           |
-| `SITE_OWNER_NAME`, `SITE_OWNER_URL` | The "Made by" footer link; hidden unless both are set                    |
-| `SITE_REPOSITORY`                   | Source code, changelog and commit links in the footer; hidden when unset |
+| Variable                            | Used for                                                             |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| `SITE_SERIES`                       | Page titles, the playlist eyebrow and the sync's default name prefix |
+| `SITE_DOMAIN`                       | Document titles and the `CNAME` file; `pnpm deploy:pages` needs it   |
+| `SITE_DESCRIPTION`                  | The search-engine and link-preview description                       |
+| `SITE_OWNER_NAME`, `SITE_OWNER_URL` | The curator link in About; hidden unless both are set                |
+| `SITE_REPOSITORY`                   | Version and commit links in the footer; hidden when unset            |
 
 Without them the site uses the neutral defaults in [`site.config.ts`](../site.config.ts). They are
 public by design, because the site shows them; only the `SITE_*` variables reach the build, never

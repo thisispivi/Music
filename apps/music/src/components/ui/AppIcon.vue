@@ -28,7 +28,8 @@ export type IconName =
   | "wall"
   | "sparkle"
   | "album"
-  | "user";
+  | "user"
+  | "close";
 
 defineProps<{
   /** Which icon to draw. */
@@ -37,6 +38,7 @@ defineProps<{
 
 /* Path data per icon, stroked with round caps and joins. */
 const PATHS: Record<IconName, string[]> = {
+  close: ["m6 6 12 12", "m18 6-12 12"],
   hash: ["M4 9h16", "M4 15h16", "M10 3 8 21", "M16 3l-2 18"],
   text: ["M4 7V5h16v2", "M12 5v14", "M9 19h6"],
   tracks: [

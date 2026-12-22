@@ -27,11 +27,8 @@
     "noResults": "No matches"
   },
   "footer": {
-    "spotify": "Playlists, covers and data from {spotify}. Music plays through the official Spotify player.",
-    "links": "Links",
-    "madeBy": "Made by {owner}",
-    "source": "Source code",
     "updated": "Data updated on {date}",
+    "release": "What changed in this version",
     "commit": "The commit this site was built from"
   },
   "common": {
@@ -248,7 +245,6 @@
     "newTab": "(opens in a new tab)",
     "credits": "Credits",
     "uses": {
-      "spotify": "playlist data, covers and player",
       "font": "font, SIL Open Font License",
       "flags": "language flags, MIT",
       "icons": "some of the icons, ISC",
@@ -257,6 +253,8 @@
     "title": "About",
     "close": "Close",
     "githubProfile": "GitHub profile",
-    "author": "Author"
+    "author": "Author",
+    "spotify": "Playlists, covers and data. Music plays through the official Spotify player.",
+    "curator": "Playlists by {owner}"
   }
 }
