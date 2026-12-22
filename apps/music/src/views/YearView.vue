@@ -6,6 +6,7 @@
  * who showed up for the first time and the days tracks were added. Other
  * years are one tap away in the year strip at the top.
  */
+import type { Playlist } from "@music/shared";
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
@@ -37,6 +38,26 @@ const years = releaseYears(playlists);
 
 const review = computed(() => reviewYear(playlists, Number(props.year)));
 const summary = computed(() => summarize(review.value.tracks));
+
+/**
+ * Names the badge on the year's longest and shortest playlists.
+ * @param playlist - A playlist of the year
+ * @returns The badge text, or an empty string for the others
+ */
+function lengthBadge(playlist: Playlist): string {
+  if (playlist === review.value.longest) return t("years.longest");
+  if (playlist === review.value.shortest) return t("years.shortest");
+  return "";
+}
+
+/**
+ * Builds the accessible name of a cover, including its badge.
+ * @param playlist - A playlist of the year
+ * @returns The link's accessible name
+ */
+function coverLabel(playlist: Playlist): string {
+  return [playlist.name, lengthBadge(playlist)].filter(Boolean).join(", ");
+}
 const heatmap = computed(() => {
   const full = buildAddedHeatmap(review.value.tracks);
   /* Only this year's calendar: tracks of its playlists added later are left out. */
@@ -143,19 +164,12 @@ const comparison = computed(() => {
           <RouterLink
             v-tooltip="playlistTooltip(playlist)"
             :to="{ name: 'playlist', params: { id: playlist.id } }"
-            :aria-label="playlist.name"
+            :aria-label="coverLabel(playlist)"
             class="covers__link"
           >
             <CoverImage :src="playlist.coverUrl" :palette="playlist.palette" />
-            <span
-              v-if="playlist === review.longest || playlist === review.shortest"
-              class="covers__badge"
-            >
-              {{
-                playlist === review.longest
-                  ? t("years.longest")
-                  : t("years.shortest")
-              }}
+            <span v-if="lengthBadge(playlist)" class="covers__badge">
+              {{ lengthBadge(playlist) }}
             </span>
           </RouterLink>
         </li>
