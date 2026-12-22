@@ -21,4 +21,15 @@ describe("ProjectAbout", () => {
       expect(link.find(".sr-only").exists()).toBe(true);
     }
   });
+
+  it("opens the dialog from its button", async () => {
+    vi.stubGlobal("__APP_VERSION__", "1.2.3");
+    const showModal = vi.fn();
+    HTMLDialogElement.prototype.showModal = showModal;
+    const about = mount(ProjectAbout, { global: { plugins: [i18n] } });
+
+    await about.get("button.about__open").trigger("click");
+
+    expect(showModal).toHaveBeenCalledOnce();
+  });
 });
