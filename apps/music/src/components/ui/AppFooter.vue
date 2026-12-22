@@ -136,7 +136,6 @@ const REPOSITORY = site.repository;
 .footer__about {
   grid-column: 1 / -1;
 }
-.footer :deep(.about a),
 .footer__meta a {
   text-decoration: none;
   border-radius: 5px;
@@ -145,7 +144,6 @@ const REPOSITORY = site.repository;
     background 160ms ease,
     box-shadow 160ms ease;
 }
-.footer :deep(.about a:hover),
 .footer__meta a:hover {
   color: var(--accent);
   background: color-mix(in oklab, var(--accent) 16%, transparent);
