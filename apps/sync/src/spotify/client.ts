@@ -7,6 +7,12 @@ import { pagingSchema } from "./schemas.ts";
 
 const API_BASE = "https://api.spotify.com/v1";
 
+/** Deadline of one request, so a stalled connection cannot hang the sync. */
+const REQUEST_TIMEOUT_MS = 30_000;
+
+/** Longest Retry-After worth waiting for; Spotify can ask for many hours. */
+const MAX_RETRY_AFTER_MS = 5 * 60_000;
+
 /**
  * Tuning and collaborators of the client, all swappable in tests.
  * @property getToken - Returns a valid grant; called again after a 401
@@ -116,7 +122,7 @@ export class SpotifyClient {
         `Unexpected response from ${new URL(url).pathname}: ${result.error.issues
           .slice(0, 3)
           .map((issue) => `${issue.path.join(".")} ${issue.message}`)
-          .join("; ")}. L'API Spotify potrebbe essere cambiata.`,
+          .join("; ")}. The Spotify API may have changed.`,
       );
     }
     if (cache && cache.maxAgeMs > 0) await this.#options.cache.set(key, body);
@@ -195,6 +201,7 @@ export class SpotifyClient {
       try {
         response = await fetchImpl(url, {
           headers: { Authorization: `Bearer ${token.accessToken}` },
+          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         });
       } catch (error) {
         if (attempt >= maxRetries)
@@ -224,9 +231,13 @@ export class SpotifyClient {
           response.headers.get("Retry-After"),
           now(),
         );
+        if (retryAfter !== undefined && retryAfter > MAX_RETRY_AFTER_MS)
+          throw new SyncError(
+            `Spotify is rate limiting this app for another ${Math.ceil(retryAfter / 60_000)} min. Run the sync again after that.`,
+          );
         const backoff = retryAfter ?? baseBackoffMs * 2 ** attempt;
         log(
-          `Spotify ha risposto ${response.status}, attendo ${Math.ceil(backoff / 1000)} s`,
+          `Spotify answered ${response.status}, waiting ${Math.ceil(backoff / 1000)} s`,
         );
         await sleep(backoff);
         continue;

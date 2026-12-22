@@ -62,6 +62,24 @@ describe("SpotifyClient", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("stops instead of sleeping through a very long Retry-After", async () => {
+    const { client, sleeps } = setup([
+      json(429, {}, { "Retry-After": "43200" }),
+    ]);
+    await expect(client.get("/me", schema)).rejects.toThrow(/720 min/);
+    expect(sleeps).toEqual([]);
+  });
+
+  it("gives every request a deadline", async () => {
+    const { client, fetchMock } = setup([json(200, { ok: true })]);
+    await client.get("/me", schema);
+    const [, init] = fetchMock.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
+    expect(init.signal).toBeInstanceOf(AbortSignal);
+  });
+
   it("backs off exponentially on 5xx without Retry-After", async () => {
     const { client, sleeps } = setup([
       json(503, {}),
