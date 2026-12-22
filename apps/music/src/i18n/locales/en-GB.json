@@ -243,8 +243,8 @@
     "glyphWall": "See every glyph"
   },
   "about": {
-    "by": "Project by {author}",
-    "source": "Project source",
+    "by": "Made by {author}",
+    "source": "Source code",
     "newTab": "(opens in a new tab)",
     "credits": "Credits",
     "uses": {
@@ -253,6 +253,10 @@
       "flags": "language flags, MIT",
       "icons": "some of the icons, ISC",
       "palettes": "cover palettes, Apache 2.0"
-    }
+    },
+    "title": "About",
+    "close": "Close",
+    "githubProfile": "GitHub profile",
+    "author": "Author"
   }
 }

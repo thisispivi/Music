@@ -243,8 +243,8 @@
     "glyphWall": "Vedi tutti i glifi"
   },
   "about": {
-    "by": "Progetto di {author}",
-    "source": "Codice del progetto",
+    "by": "Creato da {author}",
+    "source": "Codice sorgente",
     "newTab": "(si apre in una nuova scheda)",
     "credits": "Crediti",
     "uses": {
@@ -253,6 +253,10 @@
       "flags": "bandiere delle lingue, MIT",
       "icons": "alcune icone, ISC",
       "palettes": "palette delle copertine, Apache 2.0"
-    }
+    },
+    "title": "Informazioni",
+    "close": "Chiudi",
+    "githubProfile": "Profilo GitHub",
+    "author": "Autore"
   }
 }
