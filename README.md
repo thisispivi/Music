@@ -143,7 +143,7 @@ Run them from the repository root.
 
 ### Your own series
 
-The site is not tied to one series. Put your series name, domain, description, footer link and
+The site is not tied to one series. Put your series name, domain, description, owner link and
 repository in the `SITE_*` variables of your gitignored `.env`; no file needs editing or
 committing. The sync picks playlists whose name starts with the series name, and the build writes
 the `CNAME`. See [Making it yours](./docs/GUIDE.md#making-it-yours).

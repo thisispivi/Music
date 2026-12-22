@@ -27,11 +27,8 @@
     "noResults": "Nessun risultato"
   },
   "footer": {
-    "spotify": "Playlist, copertine e dati da {spotify}. La musica si ascolta con il player ufficiale di Spotify.",
-    "links": "Link",
-    "madeBy": "Fatto da {owner}",
-    "source": "Codice sorgente",
     "updated": "Dati aggiornati al {date}",
+    "release": "Le novità di questa versione",
     "commit": "Il commit da cui è stato costruito il sito"
   },
   "common": {
@@ -248,7 +245,6 @@
     "newTab": "(si apre in una nuova scheda)",
     "credits": "Crediti",
     "uses": {
-      "spotify": "dati delle playlist, copertine e player",
       "font": "font, SIL Open Font License",
       "flags": "bandiere delle lingue, MIT",
       "icons": "alcune icone, ISC",
@@ -257,6 +253,8 @@
     "title": "Informazioni",
     "close": "Chiudi",
     "githubProfile": "Profilo GitHub",
-    "author": "Autore"
+    "author": "Autore",
+    "spotify": "Playlist, copertine e dati. La musica si ascolta con il player ufficiale di Spotify.",
+    "curator": "Playlist di {owner}"
   }
 }
