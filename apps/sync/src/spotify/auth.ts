@@ -14,6 +14,9 @@ export const SCOPES = [
 const AUTHORIZE_URL = "https://accounts.spotify.com/authorize";
 const TOKEN_URL = "https://accounts.spotify.com/api/token";
 
+/** Deadline of a token request, so a stalled connection cannot hang the sync. */
+const TOKEN_TIMEOUT_MS = 30_000;
+
 /**
  * A PKCE verifier and its S256 challenge.
  * @property verifier - Secret kept by the CLI until the code exchange
@@ -95,6 +98,7 @@ async function requestToken(
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: new URLSearchParams({ ...body, client_id: env.SPOTIFY_CLIENT_ID }),
+    signal: AbortSignal.timeout(TOKEN_TIMEOUT_MS),
   });
   const json: unknown = await response.json().catch(() => ({}));
 
