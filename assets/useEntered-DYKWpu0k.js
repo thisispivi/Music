@@ -1,0 +1,1 @@
+import{M as e,q as t}from"./vendor-BO-ebiTg.js";function n(){let n=t(!1);return e(()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>n.value=!0))}),n}export{n as t};
